@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101820">
+    <meta name="description" content="Current weather, wherever you are.">
+    <title>Atmosphere — City Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Atmosphere home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>atmosphere</span>
+        </a>
+        <nav class="top-actions" aria-label="Apps">
+          <a class="gym-link" href="{{ url_for('gym') }}">Gym guide <span aria-hidden="true">↗</span></a>
+          <span class="live-label"><span class="live-dot"></span> Live conditions</span>
+        </nav>
+      </header>
+
+      <section class="weather-app" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A little forecast for your day</p>
+          <h1 id="page-title">How's the sky?</h1>
+          <p class="subtitle">Find the current weather in any city.</p>
+        </div>
+
+        <form class="search-form" method="post" action="/" role="search">
+          <label class="visually-hidden" for="city">City name</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="city"
+            name="city"
+            type="search"
+            placeholder="Try Tokyo, London, or home"
+            value="{{ city }}"
+            maxlength="100"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Find weather <span aria-hidden="true">→</span></button>
+        </form>
+
+        {% if error %}
+          <p class="error-message" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if weather %}
+          <section class="weather-card" aria-label="Current weather for {{ weather.city }}">
+            <div class="weather-heading">
+              <div>
+                <p class="card-eyebrow">RIGHT NOW</p>
+                <h2>{{ weather.city }}</h2>
+                <p class="local-time">Local time · {{ weather.local_time }}</p>
+              </div>
+              <span class="condition-icon" role="img" aria-label="{{ weather.condition }}">{{ weather.icon }}</span>
+            </div>
+
+            <div class="current-weather">
+              <p class="temperature">{{ weather.temperature }}<span>°</span></p>
+              <div class="condition-copy">
+                <p class="condition">{{ weather.condition }}</p>
+                <p class="feels-like">Feels like {{ weather.feels_like }}°C</p>
+              </div>
+            </div>
+
+            <div class="details-grid" aria-label="More weather details">
+              <div class="detail">
+                <span class="detail-icon" aria-hidden="true">💧</span>
+                <span class="detail-label">Humidity</span>
+                <strong>{{ weather.humidity }}%</strong>
+              </div>
+              <div class="detail">
+                <span class="detail-icon" aria-hidden="true">💨</span>
+                <span class="detail-label">Wind</span>
+                <strong>{{ weather.wind_speed }} km/h</strong>
+              </div>
+              <div class="detail">
+                <span class="detail-icon" aria-hidden="true">☔</span>
+                <span class="detail-label">Precipitation</span>
+                <strong>{{ weather.precipitation }} mm</strong>
+              </div>
+            </div>
+          </section>
+        {% else %}
+          <div class="empty-state" aria-live="polite">
+            <span class="empty-icon" aria-hidden="true">☀️</span>
+            <p>Your city's weather will show up here.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <footer class="footer">Weather data by Open-Meteo <span aria-hidden="true">·</span> Temperatures in °C</footer>
+    </main>
+  </body>
+</html>
