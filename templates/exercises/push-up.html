@@ -1,0 +1,40 @@
+{# The body is one straight line that pivots at the toes while the hands stay planted. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro body(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'pushup-body' }}">
+    <g class="pushup-line">
+      <path class="fig-leg" d="M0 0L5-22L97-61"/>
+      <path class="fig-torso" d="M100-62.5L152-84.7"/>
+      <circle class="fig-head" cx="183" cy="-98" r="15"/>
+      <g transform="translate(155 -86)">
+        <g class="pushup-upper-arm">
+          <g transform="translate(0 43)">
+            <g class="pushup-forearm"><path class="fig-limb" d="M0 0V43"/></g>
+          </g>
+          <path class="fig-limb" d="M0 0V43"/>
+        </g>
+      </g>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="-25 -122 255 145" role="img" aria-label="Side view of a person doing a push-up: the body stays in a straight line as the chest lowers close to the floor, then presses back up">
+        <path class="floor-line" d="M-18 9H222"/>
+        {{ body(ghost=true) }}
+        {{ body() }}
+        <path class="fig-limb" d="M149 0H162"/>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Body stays in one straight line",
+      "Hips don’t sag or lift",
+      "Elbows angle back, not straight out",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe in", "Lower your chest"), ("Breathe out", "Push the floor away")) }}
+</div>
+{{ motion.caption("Lowest position") }}
