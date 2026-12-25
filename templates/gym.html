@@ -7,6 +7,7 @@
     <meta name="description" content="Clear visual guides for gym exercises.">
     <title>Form / Guide — Gym Exercise Guide</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='gym.css') }}">
+    <script src="{{ url_for('static', filename='gym.js') }}" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -15,7 +16,7 @@
           <span class="brand-mark" aria-hidden="true">↗</span>
           <span>form<span class="brand-muted">/guide</span></span>
         </a>
-        <a class="weather-link" href="{{ url_for('index') }}">Weather <span aria-hidden="true">↗</span></a>
+        <a class="weather-link" href="{{ url_for('weather_page') }}">Weather <span aria-hidden="true">↗</span></a>
       </header>
 
       <section class="guide" aria-labelledby="page-title">
@@ -36,8 +37,14 @@
             value="{{ query }}"
             maxlength="100"
             autocomplete="off"
+            list="exercise-names"
             required
           >
+          <datalist id="exercise-names">
+            {% for item in exercises %}
+              <option value="{{ item.name }}"></option>
+            {% endfor %}
+          </datalist>
           <button type="submit">Show guide <span aria-hidden="true">→</span></button>
         </form>
 
@@ -49,7 +56,17 @@
         </div>
 
         {% if error %}
-          <p class="error-message" role="alert">{{ error }}</p>
+          <div class="error-message" role="alert">
+            <p>{{ error }}</p>
+            {% if suggestions %}
+              <p class="suggestions">
+                Did you mean
+                {% for item in suggestions %}
+                  <a href="{{ url_for('gym', exercise=item.name) }}">{{ item.name }}</a>{{ " or" if not loop.last else "?" }}
+                {% endfor %}
+              </p>
+            {% endif %}
+          </div>
         {% endif %}
 
         {% if exercise %}
@@ -74,78 +91,10 @@
                   <p class="card-eyebrow">MOVEMENT MAP</p>
                   <h3 id="visual-title">Follow the motion</h3>
                 </div>
-                <span class="diagram-key"><span class="key-solid"></span> Start <span class="key-ghost"></span> Move</span>
               </div>
 
               <div class="diagram-panel">
-                {% if exercise.id == "dumbbell-bench-press" %}
-                  <svg class="exercise-diagram" viewBox="0 0 520 250" role="img" aria-label="Side view of a person on a bench pressing dumbbells upward from chest level">
-                    <title>Dumbbell bench press: lower the weights to the chest, then press up</title>
-                    <defs>
-                      <linearGradient id="bench-glow" x1="0" x2="1">
-                        <stop offset="0" stop-color="#bddc8c" stop-opacity=".04"/>
-                        <stop offset="1" stop-color="#bddc8c" stop-opacity=".18"/>
-                      </linearGradient>
-                    </defs>
-                    <rect width="520" height="250" rx="18" fill="url(#bench-glow)"/>
-                    <path class="equipment-line" d="M78 178h365m-325 0-14 43m280-43 16 43"/>
-                    <rect class="bench-pad" x="87" y="158" width="344" height="17" rx="8"/>
-                    <circle class="person-fill" cx="105" cy="151" r="13"/>
-                    <path class="person-line" d="M120 158 278 160l63 13 78 1m-152-14 39 13m-39-13 54 12"/>
-                    <path class="person-line" d="M175 157 175 106 175 78m53 81v-51V78"/>
-                    <path class="ghost-line" d="m175 157-21 12 4-37m70 26 21 12-4-37"/>
-                    <path class="movement-arrow" d="M161 116V87m0 0-5 9m5-9 5 9m82 19V87m0 0-5 9m5-9 5 9"/>
-                    <g class="dumbbell">
-                      <path d="M163 73h24m-20-7v14m16-14v14"/>
-                      <path d="M216 73h24m-20-7v14m16-14v14"/>
-                    </g>
-                    <g class="dumbbell ghost-dumbbell">
-                      <path d="M143 127h24m-20-7v14m16-14v14"/>
-                      <path d="M237 127h24m-20-7v14m16-14v14"/>
-                    </g>
-                    <text class="diagram-label" x="337" y="76">PRESS UP</text>
-                    <text class="diagram-sub-label" x="337" y="94">Lower with control</text>
-                  </svg>
-                {% elif exercise.id == "dumbbell-biceps-curl" %}
-                  <svg class="exercise-diagram" viewBox="0 0 520 250" role="img" aria-label="Standing curl showing dumbbells moving from the sides up toward the shoulders">
-                    <title>Dumbbell curl: keep upper arms still and curl the weights toward the shoulders</title>
-                    <rect width="520" height="250" rx="18" fill="#22251d"/>
-                    <path class="floor-line" d="M90 210h340"/>
-                    <circle class="person-fill" cx="260" cy="55" r="18"/>
-                    <path class="person-line" d="M260 74v78m-31-50 31 13 31-13m-31 26-27 58m27-58 27 58m-27-48-37 39m64-39 37 39"/>
-                    <path class="ghost-line" d="m229 102-10 37 39 13m33-50 10 37-39 13"/>
-                    <path class="movement-arrow" d="M194 172v-40m0 0-5 9m5-9 5 9m132 31v-40m0 0-5 9m5-9 5 9"/>
-                    <g class="dumbbell">
-                      <path d="M177 185h25m-21-7v14m17-14v14"/>
-                      <path d="M318 185h25m-21-7v14m17-14v14"/>
-                    </g>
-                    <g class="dumbbell ghost-dumbbell">
-                      <path d="M204 123h25m-21-7v14m17-14v14"/>
-                      <path d="M291 123h25m-21-7v14m17-14v14"/>
-                    </g>
-                    <text class="diagram-label" x="356" y="95">CURL UP</text>
-                    <text class="diagram-sub-label" x="356" y="113">Keep elbows close</text>
-                  </svg>
-                {% else %}
-                  <svg class="exercise-diagram" viewBox="0 0 520 250" role="img" aria-label="Bodyweight squat showing a standing position and a controlled lowered position">
-                    <title>Bodyweight squat: sit hips down while keeping heels grounded, then stand</title>
-                    <rect width="520" height="250" rx="18" fill="#22251d"/>
-                    <path class="floor-line" d="M75 211h370"/>
-                    <g class="ghost-squat">
-                      <circle class="ghost-fill" cx="206" cy="91" r="15"/>
-                      <path class="ghost-line" d="m212 107 27 47-43 20m35-21 39 19m-74 2-31 38m31-38 54 20m-54-20-3 39m57-19-2 19"/>
-                    </g>
-                    <circle class="person-fill" cx="286" cy="56" r="16"/>
-                    <path class="person-line" d="M286 73v61m-27-38 27 12 27-12m-27 25-28 54m28-54 28 54m-56-54-6 67m62-67 6 67"/>
-                    <path class="movement-arrow" d="M365 96v59m0 0-6-10m6 10 6-10"/>
-                    <text class="diagram-label" x="386" y="115">SIT BACK</text>
-                    <text class="diagram-sub-label" x="386" y="133">Then stand tall</text>
-                  </svg>
-                {% endif %}
-                <div class="diagram-caption">
-                  <span>Illustration is a form cue, not a medical or coaching assessment.</span>
-                  <span class="visual-legend"><i></i> Start position <i class="legend-ghost"></i> Movement path</span>
-                </div>
+                {% include "exercises/" ~ exercise.id ~ ".html" %}
               </div>
             </section>
 

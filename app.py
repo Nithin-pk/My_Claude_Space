@@ -1,8 +1,9 @@
-import re
 from typing import Any
 
 import requests
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
+
+from exercises import EXERCISES, find_exercise, suggest_exercises
 
 app = Flask(__name__)
 
@@ -39,90 +40,6 @@ WEATHER_CONDITIONS = {
     96: ("Thunderstorm with hail", "⛈️"),
     99: ("Thunderstorm with heavy hail", "⛈️"),
 }
-
-EXERCISES = (
-    {
-        "id": "dumbbell-bench-press",
-        "name": "Dumbbell Bench Press",
-        "aliases": ("dumbbell bench press", "dumbbell press", "bench press"),
-        "equipment": "Flat bench · Pair of dumbbells",
-        "targets": "Chest · Shoulders · Triceps",
-        "description": "A controlled chest press using a separate dumbbell in each hand.",
-        "steps": (
-            (
-                "Set up your bench",
-                "Sit on a flat bench with the dumbbells resting on your thighs. Lie back and guide the weights up to chest level. Use a spotter if the weights are heavy.",
-            ),
-            (
-                "Find your starting position",
-                "Plant your feet, gently draw your shoulder blades back, and hold the dumbbells above your chest. Keep your wrists straight and elbows softly bent.",
-            ),
-            (
-                "Lower with control",
-                "Breathe in as you bend your elbows and lower the weights toward either side of your chest. Keep your forearms roughly vertical.",
-            ),
-            (
-                "Press back up",
-                "Breathe out and press the weights up over your chest. Stop before locking your elbows, then repeat smoothly without letting the weights collide.",
-            ),
-        ),
-        "safety": "Start light and use a spotter for challenging weights. Stop if you feel sharp pain.",
-    },
-    {
-        "id": "dumbbell-biceps-curl",
-        "name": "Dumbbell Biceps Curl",
-        "aliases": ("dumbbell biceps curl", "biceps curl", "dumbbell curl"),
-        "equipment": "Pair of dumbbells",
-        "targets": "Biceps · Forearms",
-        "description": "A standing curl that keeps the upper arms steady as the weights move.",
-        "steps": (
-            (
-                "Stand tall",
-                "Stand with feet about hip-width apart, a dumbbell in each hand, and palms facing forward. Keep your shoulders relaxed.",
-            ),
-            (
-                "Curl the weights",
-                "Breathe out and bend your elbows to bring the dumbbells toward your shoulders. Keep your upper arms close to your sides.",
-            ),
-            (
-                "Pause briefly",
-                "Pause near the top without shrugging or swinging your body.",
-            ),
-            (
-                "Lower slowly",
-                "Breathe in as you lower the dumbbells back to your sides with control. Keep a small bend in your elbows at the bottom.",
-            ),
-        ),
-        "safety": "Choose a weight you can control without swinging. Stop if you feel sharp pain.",
-    },
-    {
-        "id": "bodyweight-squat",
-        "name": "Bodyweight Squat",
-        "aliases": ("bodyweight squat", "bodyweight squats", "air squat", "squat"),
-        "equipment": "None",
-        "targets": "Quadriceps · Glutes · Core",
-        "description": "A bodyweight lower-body movement performed at a comfortable depth.",
-        "steps": (
-            (
-                "Set your stance",
-                "Stand with feet around shoulder-width apart and toes turned out slightly. Keep your chest comfortable and gaze forward.",
-            ),
-            (
-                "Sit down under control",
-                "Bend your hips and knees as if sitting into a chair. Keep your knees tracking in the same direction as your toes.",
-            ),
-            (
-                "Reach a comfortable depth",
-                "Lower only as far as you can while keeping your heels grounded and balance steady. Your depth may vary.",
-            ),
-            (
-                "Stand back up",
-                "Press through your whole foot and straighten your hips and knees. Finish tall without forcefully locking your knees.",
-            ),
-        ),
-        "safety": "Use a comfortable range of motion and stop if you feel sharp pain or lose balance.",
-    },
-)
 
 
 def fetch_json(url: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -199,8 +116,8 @@ def get_current_weather(city: str) -> dict[str, Any] | None:
     }
 
 
-@app.route("/", methods=["GET", "POST"])
-def index():
+@app.route("/weather", methods=["GET", "POST"])
+def weather_page():
     city = ""
     weather = None
     error = None
@@ -224,20 +141,7 @@ def index():
     return render_template("weather.html", city=city, weather=weather, error=error)
 
 
-def find_exercise(query: str) -> dict[str, Any] | None:
-    normalized_query = re.sub(r"[^a-z0-9]+", " ", query.lower()).strip()
-    for exercise in EXERCISES:
-        searchable_names = (exercise["name"], *exercise["aliases"])
-        if any(
-            normalized_query
-            == re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
-            for name in searchable_names
-        ):
-            return exercise
-    return None
-
-
-@app.route("/gym", methods=["GET", "POST"])
+@app.route("/", methods=["GET", "POST"])
 def gym():
     query = (
         request.form.get("exercise", "")
@@ -246,6 +150,7 @@ def gym():
     )
     query = query.strip()
     exercise = None
+    suggestions = []
     error = None
 
     if query:
@@ -254,7 +159,10 @@ def gym():
         else:
             exercise = find_exercise(query)
             if exercise is None:
-                error = f"“{query}” isn’t in the guide yet. Try one of the supported exercises below."
+                error = f"“{query}” isn’t in the guide yet."
+                suggestions = suggest_exercises(query)
+                if not suggestions:
+                    error += " Try one of the supported exercises."
     elif request.method == "POST":
         error = "Enter an exercise name to see its guide."
 
@@ -263,8 +171,15 @@ def gym():
         query=query,
         exercise=exercise,
         error=error,
+        suggestions=suggestions,
         exercises=EXERCISES,
     )
+
+
+@app.route("/gym")
+def old_gym_url():
+    """Keep links to the guide's previous address working."""
+    return redirect(url_for("gym", exercise=request.args.get("exercise")))
 
 
 if __name__ == "__main__":

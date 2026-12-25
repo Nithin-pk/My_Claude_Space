@@ -1,0 +1,67 @@
+{# The arm bends by rotating the upper arm and counter-rotating the forearm,
+   which keeps the forearm vertical. Angles and timing are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro arm(plate, ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'press-arm' }}">
+    <g class="press-upper-arm">
+      <path class="fig-limb" d="M0 0H50"/>
+      <g transform="translate(50 0)">
+        <g class="press-forearm">
+          <path class="fig-limb" d="M0 0V-46"/>
+          <g transform="translate(0 -46)">
+            {% if plate == "end" %}
+              <circle class="fig-weight" r="13"/>
+              <circle class="fig-weight-detail" r="4"/>
+            {% else %}
+              <path class="fig-handle" d="M-10 0H10"/>
+              <rect class="fig-weight" x="-19" y="-11" width="10" height="22" rx="3"/>
+              <rect class="fig-weight" x="9" y="-11" width="10" height="22" rx="3"/>
+            {% endif %}
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo press-demo" data-motion-demo>
+  <div class="motion-views">
+    <figure>
+      <svg viewBox="20 20 300 205" role="img" aria-label="Side view of a person on a bench lowering dumbbells to chest level, then pressing them up over the shoulders">
+        <path class="floor-line" d="M35 217H305"/>
+        <path class="equipment-line" d="M82 172V214M215 172V214"/>
+        <rect class="bench-pad" x="55" y="160" width="180" height="12" rx="6"/>
+        <path class="fig-leg" d="M212 149L272 153L266 207H284"/>
+        <path class="fig-torso" d="M117 146H208"/>
+        <circle class="fig-head" cx="78" cy="143" r="15"/>
+        <g transform="translate(115 145)">
+          {{ arm("end", ghost=true) }}
+          <path class="fig-path" d="M47.6-30.5A50 50 0 0 0 8.7-95.2"/>
+          {{ arm("end") }}
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="10 20 220 205" role="img" aria-label="Front view showing both dumbbells beside the chest, forearms vertical, then pressed up without touching">
+        <path class="floor-line" d="M35 217H205"/>
+        <path class="equipment-line" d="M120 172V214M96 214H144"/>
+        <circle class="fig-head" cx="120" cy="125" r="14"/>
+        <rect class="bench-pad" x="86" y="160" width="68" height="12" rx="6"/>
+        <rect class="fig-chest" x="85" y="132" width="70" height="28" rx="14"/>
+        <g transform="translate(148 145)">
+          {{ arm("side", ghost=true) }}
+          {{ arm("side") }}
+        </g>
+        <g transform="translate(92 145) scale(-1 1)">
+          {{ arm("side", ghost=true) }}
+          {{ arm("side") }}
+        </g>
+      </svg>
+      <figcaption>Front view</figcaption>
+    </figure>
+  </div>
+
+  {{ motion.controls(("Breathe in", "Lower with control"), ("Breathe out", "Press back up")) }}
+</div>
+{{ motion.caption("Lowest position") }}

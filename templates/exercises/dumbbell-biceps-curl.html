@@ -1,0 +1,40 @@
+{# Only the forearm moves; it rotates around the elbow. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro forearm(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'curl-arm' }}">
+    <g class="curl-forearm">
+      <path class="fig-limb" d="M0 0V42"/>
+      <g transform="translate(0 42)">
+        <circle class="fig-weight" r="13"/>
+        <circle class="fig-weight-detail" r="4"/>
+      </g>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo curl-demo" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="45 -8 230 230" role="img" aria-label="Side view of a standing person curling dumbbells from beside the thighs up toward the shoulders while the upper arms stay still">
+        <path class="floor-line" d="M60 216H260"/>
+        <path class="fig-leg" d="M150 106V203M146 208H174"/>
+        <path class="fig-torso" d="M150 102V46"/>
+        <circle class="fig-head" cx="150" cy="15" r="15"/>
+        <g transform="translate(150 90)">
+          {{ forearm(ghost=true) }}
+          <path class="fig-path" d="M7.3 41.4A42 42 0 0 0 27-32.2"/>
+          <path class="fig-limb" d="M0-44V0"/>
+          {{ forearm() }}
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Upper arms stay close to your sides",
+      "Only your forearms move",
+      "No swinging or shrugging",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe out", "Curl up"), ("Breathe in", "Lower slowly")) }}
+</div>
+{{ motion.caption("Top position") }}

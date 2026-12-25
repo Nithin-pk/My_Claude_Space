@@ -231,6 +231,20 @@ h1 {
   line-height: 1.5;
 }
 
+.error-message p {
+  margin: 0;
+}
+
+.error-message .suggestions {
+  margin-top: 5px;
+  color: #bdc2ad;
+}
+
+.suggestions a {
+  color: #d3e58a;
+  font-weight: 600;
+}
+
 .exercise-card,
 .welcome-card {
   margin-top: 22px;
@@ -331,7 +345,6 @@ h1 {
   letter-spacing: -0.035em;
 }
 
-.diagram-key,
 .step-count {
   display: flex;
   align-items: center;
@@ -341,8 +354,6 @@ h1 {
   white-space: nowrap;
 }
 
-.key-solid,
-.key-ghost,
 .visual-legend i {
   width: 7px;
   height: 7px;
@@ -350,7 +361,6 @@ h1 {
   background: #d0dc93;
 }
 
-.key-ghost,
 .visual-legend .legend-ghost {
   margin-left: 5px;
   background: #8f9973;
@@ -364,87 +374,347 @@ h1 {
   background: #1b1e18;
 }
 
-.exercise-diagram {
-  display: block;
-  width: 100%;
-  max-height: 305px;
-  padding: 10px;
-}
-
-.person-line,
 .equipment-line,
 .floor-line {
   fill: none;
-  stroke: #d0dc93;
+  stroke: #565c45;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 8;
-}
-
-.person-fill {
-  fill: #d0dc93;
+  stroke-width: 5;
 }
 
 .bench-pad {
   fill: #7a825c;
 }
 
-.equipment-line,
-.floor-line {
-  stroke: #565c45;
-  stroke-width: 5;
+/* Animated exercise diagrams: one rep every 5 seconds. */
+.motion-demo {
+  --rep-time: 5s;
+  padding: 16px;
 }
 
-.ghost-line,
-.ghost-squat path,
-.ghost-squat circle {
-  fill: none;
-  stroke: #929a77;
-  stroke-dasharray: 5 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 6;
-  opacity: 0.62;
+.press-demo {
+  --arm-top: -80deg;
+  --arm-bottom: 18deg;
+  --forearm-top: 80deg;
+  --forearm-bottom: -18deg;
 }
 
-.ghost-squat circle {
-  fill: #929a77;
+.motion-views {
+  display: grid;
+  grid-template-columns: 300fr 220fr;
+  gap: 12px;
 }
 
-.movement-arrow {
-  fill: none;
-  stroke: #e3ecb1;
-  stroke-dasharray: 4 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.5;
+.motion-views-single {
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
 }
 
-.dumbbell {
-  fill: none;
-  stroke: #e3ecb1;
-  stroke-linecap: round;
-  stroke-width: 5;
+.motion-views-single svg {
+  max-height: 300px;
 }
 
-.ghost-dumbbell {
-  stroke: #929a77;
-  stroke-dasharray: 3 4;
-  opacity: 0.7;
-}
-
-.diagram-label {
-  fill: #d0dc93;
-  font-family: "DM Sans", sans-serif;
+.motion-checkpoints h4 {
+  margin-bottom: 10px;
+  color: #eeefe8;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
 }
 
-.diagram-sub-label {
-  fill: #989d8f;
-  font-family: "DM Sans", sans-serif;
+.motion-checkpoints ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 17px;
+  color: #b4b9a6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.motion-checkpoints li::marker {
+  color: #cfdc8f;
+}
+
+.motion-views figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.motion-views svg {
+  display: block;
+  width: 100%;
+}
+
+.motion-views figcaption {
+  margin-top: 4px;
+  color: #989d8f;
   font-size: 11px;
+  text-align: center;
+}
+
+.fig-torso,
+.fig-leg,
+.fig-limb,
+.fig-handle,
+.fig-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig-torso {
+  stroke: #7f8a55;
+  stroke-width: 27;
+}
+
+.fig-leg {
+  stroke: #7f8a55;
+  stroke-width: 13;
+}
+
+.fig-head,
+.fig-chest {
+  fill: #7f8a55;
+}
+
+.fig-head {
+  stroke: #1b1e18;
+  stroke-width: 2;
+}
+
+.fig-limb {
+  stroke: #d0dc93;
+  stroke-width: 11;
+}
+
+.fig-limb-thick {
+  stroke-width: 15;
+}
+
+.fig-limb-support {
+  stroke: #a9b673;
+  stroke-width: 9;
+}
+
+.fig-handle {
+  stroke: #f4f3ed;
+  stroke-width: 5;
+}
+
+.fig-weight {
+  fill: #f4f3ed;
+  stroke: #1b1e18;
+  stroke-width: 2;
+}
+
+.fig-weight-detail {
+  fill: #565c45;
+}
+
+.fig-path {
+  stroke: #e3ecb1;
+  stroke-dasharray: 3 6;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.fig-ghost {
+  opacity: 0.25;
+}
+
+.fig-ghost .press-upper-arm {
+  transform: rotate(var(--arm-bottom));
+}
+
+.fig-ghost .press-forearm {
+  transform: rotate(var(--forearm-bottom));
+}
+
+.press-arm .press-upper-arm {
+  transform: rotate(var(--arm-top));
+  animation: press-upper-arm var(--rep-time) ease-in-out infinite;
+}
+
+.press-arm .press-forearm {
+  transform: rotate(var(--forearm-top));
+  animation: press-forearm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes press-upper-arm {
+  0%, 92%, 100% { transform: rotate(var(--arm-top)); }
+  48%, 54% { transform: rotate(var(--arm-bottom)); }
+}
+
+@keyframes press-forearm {
+  0%, 92%, 100% { transform: rotate(var(--forearm-top)); }
+  48%, 54% { transform: rotate(var(--forearm-bottom)); }
+}
+
+/* Squat: each angle is relative to the joint below it. */
+.fig-ghost .squat-shin {
+  transform: rotate(32deg);
+}
+
+.squat-body .squat-shin {
+  transform: rotate(2deg);
+  animation: squat-shin var(--rep-time) ease-in-out infinite;
+}
+
+.fig-ghost .squat-thigh {
+  transform: rotate(-112deg);
+}
+
+.squat-body .squat-thigh {
+  transform: rotate(-4deg);
+  animation: squat-thigh var(--rep-time) ease-in-out infinite;
+}
+
+.fig-ghost .squat-torso {
+  transform: rotate(118deg);
+}
+
+.squat-body .squat-torso {
+  transform: rotate(4deg);
+  animation: squat-torso var(--rep-time) ease-in-out infinite;
+}
+
+.fig-ghost .squat-arm {
+  transform: rotate(47deg);
+}
+
+.squat-body .squat-arm {
+  transform: rotate(168deg);
+  animation: squat-arm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes squat-shin {
+  0%, 92%, 100% { transform: rotate(2deg); }
+  48%, 54% { transform: rotate(32deg); }
+}
+
+@keyframes squat-thigh {
+  0%, 92%, 100% { transform: rotate(-4deg); }
+  48%, 54% { transform: rotate(-112deg); }
+}
+
+@keyframes squat-torso {
+  0%, 92%, 100% { transform: rotate(4deg); }
+  48%, 54% { transform: rotate(118deg); }
+}
+
+@keyframes squat-arm {
+  0%, 92%, 100% { transform: rotate(168deg); }
+  48%, 54% { transform: rotate(47deg); }
+}
+
+/* Curl: up a little faster than down, so the cues switch earlier. */
+.fig-ghost .curl-forearm {
+  transform: rotate(-140deg);
+}
+
+.curl-arm .curl-forearm {
+  transform: rotate(-10deg);
+  animation: curl-forearm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes curl-forearm {
+  0%, 92%, 100% { transform: rotate(-10deg); }
+  36%, 44% { transform: rotate(-140deg); }
+}
+
+.motion-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.motion-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.motion-cue {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(207, 220, 143, 0.14);
+  color: #d6d9c8;
+  font-size: 12px;
+}
+
+.motion-cue strong {
+  margin-right: 4px;
+  color: #d3e58a;
+}
+
+.motion-cue-first {
+  animation: motion-cue-first var(--rep-time) step-end infinite;
+}
+
+.motion-cue-second {
+  animation: motion-cue-second var(--rep-time) step-end infinite;
+}
+
+@keyframes motion-cue-first {
+  0% { opacity: 1; }
+  54%, 100% { opacity: 0.4; }
+}
+
+@keyframes motion-cue-second {
+  0% { opacity: 0.4; }
+  54%, 100% { opacity: 1; }
+}
+
+.curl-demo .motion-cue-first {
+  animation-name: curl-cue-first;
+}
+
+.curl-demo .motion-cue-second {
+  animation-name: curl-cue-second;
+}
+
+@keyframes curl-cue-first {
+  0% { opacity: 1; }
+  44%, 100% { opacity: 0.4; }
+}
+
+@keyframes curl-cue-second {
+  0% { opacity: 0.4; }
+  44%, 100% { opacity: 1; }
+}
+
+.motion-demo.is-paused * {
+  animation-play-state: paused;
+}
+
+.motion-toggle {
+  min-width: 72px;
+  min-height: 40px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(207, 220, 143, 0.4);
+  border-radius: 11px;
+  background: transparent;
+  color: #d3e58a;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.motion-toggle:hover {
+  background: rgba(207, 220, 143, 0.1);
+}
+
+.motion-toggle:focus-visible,
+.suggestions a:focus-visible {
+  outline: 2px solid #eff3d7;
+  outline-offset: 3px;
+}
+
+.motion-toggle[hidden] {
+  display: none;
 }
 
 .diagram-caption {
@@ -654,8 +924,14 @@ h1 {
     font-size: 12px;
   }
 
-  .exercise-meta {
+  .exercise-meta,
+  .motion-views {
     grid-template-columns: 1fr;
+  }
+
+  .press-demo figure:last-child svg {
+    width: 73%;
+    margin: 0 auto;
   }
 
   .diagram-caption {
@@ -674,5 +950,9 @@ h1 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .motion-demo:not(.is-playing) * {
+    animation: none !important;
   }
 }

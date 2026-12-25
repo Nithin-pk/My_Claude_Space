@@ -1,6 +1,7 @@
 import unittest
 
 import app
+from exercises import EXERCISES, suggest_exercises
 
 
 class GymGuideTests(unittest.TestCase):
@@ -9,14 +10,14 @@ class GymGuideTests(unittest.TestCase):
         self.client = app.app.test_client()
 
     def test_gym_page_shows_supported_exercises(self):
-        response = self.client.get("/gym")
+        response = self.client.get("/")
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Dumbbell Bench Press", response.data)
         self.assertIn(b"Bodyweight Squat", response.data)
 
     def test_bench_press_search_shows_visual_and_form_steps(self):
-        response = self.client.post("/gym", data={"exercise": "dumbbell bench press"})
+        response = self.client.post("/", data={"exercise": "dumbbell bench press"})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"aria-label=\"Side view of a person on a bench", response.data)
@@ -24,30 +25,71 @@ class GymGuideTests(unittest.TestCase):
         self.assertIn(b"Press back up", response.data)
 
     def test_alias_is_normalized(self):
-        response = self.client.post("/gym", data={"exercise": "  BENCH-PRESS "})
+        response = self.client.post("/", data={"exercise": "  BENCH-PRESS "})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Dumbbell Bench Press", response.data)
         self.assertNotIn("isn’t in the guide yet".encode(), response.data)
 
     def test_unknown_exercise_is_not_guessed(self):
-        response = self.client.post("/gym", data={"exercise": "unlisted cable machine"})
+        response = self.client.post("/", data={"exercise": "unlisted cable machine"})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn("isn’t in the guide yet".encode(), response.data)
         self.assertNotIn(b"aria-label=\"Side view of a person on a bench", response.data)
 
+    def test_typo_suggests_the_closest_exercise(self):
+        response = self.client.post("/", data={"exercise": "dumbell bench pres"})
+
+        self.assertIn(b"Did you mean", response.data)
+        self.assertEqual(
+            suggest_exercises("dumbell bench pres")[0]["id"], "dumbbell-bench-press"
+        )
+
+    def test_partial_name_is_suggested(self):
+        self.assertEqual(
+            [item["id"] for item in suggest_exercises("curl")], ["dumbbell-biceps-curl"]
+        )
+
+    def test_unrelated_or_symbol_only_search_has_no_suggestions(self):
+        for query in ("unlisted cable machine", "!!!"):
+            with self.subTest(query=query):
+                response = self.client.post("/", data={"exercise": query})
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn(b"Did you mean", response.data)
+
+    def test_search_text_is_escaped(self):
+        response = self.client.post("/", data={"exercise": "<script>x</script>"})
+
+        self.assertNotIn(b"<script>x", response.data)
+
+    def test_every_exercise_has_a_diagram_and_steps(self):
+        for exercise in EXERCISES:
+            with self.subTest(exercise=exercise["id"]):
+                response = self.client.get("/", query_string={"exercise": exercise["name"]})
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(b"<svg", response.data)
+                self.assertIn(b"data-motion-demo", response.data)
+                self.assertIn(b"data-motion-toggle", response.data)
+                for title, _ in exercise["steps"]:
+                    self.assertIn(title.encode(), response.data)
+
     def test_empty_exercise_search_shows_validation_message(self):
-        response = self.client.post("/gym", data={"exercise": "  "})
+        response = self.client.post("/", data={"exercise": "  "})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Enter an exercise name", response.data)
 
-    def test_weather_home_page_remains_available_with_gym_navigation(self):
-        response = self.client.get("/")
+    def test_old_gym_url_redirects_with_the_search(self):
+        response = self.client.get("/gym?exercise=bench+press")
 
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b'href="/gym"', response.data)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.location, "/?exercise=bench+press")
+        self.assertEqual(self.client.get("/gym?endpoint=x").location, "/")
+
+    def test_gym_and_weather_pages_link_to_each_other(self):
+        self.assertIn(b'href="/weather"', self.client.get("/").data)
+        self.assertIn(b'class="gym-link" href="/"', self.client.get("/weather").data)
 
 
 if __name__ == "__main__":

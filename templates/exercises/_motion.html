@@ -1,0 +1,26 @@
+{# Shared parts for the animated exercise diagrams. #}
+{% macro controls(first, second) %}
+  <div class="motion-controls">
+    <p class="motion-cues">
+      <span class="motion-cue motion-cue-first"><strong>{{ first[0] }}</strong> {{ first[1] }}</span>
+      <span class="motion-cue motion-cue-second"><strong>{{ second[0] }}</strong> {{ second[1] }}</span>
+    </p>
+    <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause</button>
+  </div>
+{% endmacro %}
+
+{% macro caption(ghost_label) %}
+  <div class="diagram-caption">
+    <span>Illustration is a form cue, not a medical or coaching assessment.</span>
+    <span class="visual-legend"><i class="legend-ghost"></i> {{ ghost_label }}</span>
+  </div>
+{% endmacro %}
+
+{% macro checkpoints(items) %}
+  <div class="motion-checkpoints">
+    <h4>Watch for</h4>
+    <ul>
+      {% for item in items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endmacro %}

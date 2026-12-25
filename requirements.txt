@@ -2,3 +2,4 @@ fastapi
 uvicorn[standard]
 Flask
 requests
+gunicorn; sys_platform != "win32"
