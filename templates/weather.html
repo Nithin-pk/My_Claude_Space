@@ -7,6 +7,7 @@
     <meta name="description" content="Current weather, wherever you are.">
     <title>Atmosphere — City Weather</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
+    <script src="{{ url_for('static', filename='weather.js') }}" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -28,7 +29,7 @@
           <p class="subtitle">Find the current weather in any city.</p>
         </div>
 
-        <form class="search-form" method="post" action="{{ url_for('weather_page') }}" role="search">
+        <form class="search-form" action="{{ url_for('weather_page') }}" role="search" data-weather-form>
           <label class="visually-hidden" for="city">City name</label>
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input
@@ -36,7 +37,6 @@
             name="city"
             type="search"
             placeholder="Try Tokyo, London, or home"
-            value="{{ city }}"
             maxlength="100"
             autocomplete="off"
             required
@@ -44,26 +44,31 @@
           <button type="submit">Find weather <span aria-hidden="true">→</span></button>
         </form>
 
-        {% if error %}
-          <p class="error-message" role="alert">{{ error }}</p>
-        {% endif %}
+        <p class="error-message" role="alert" data-weather-error hidden></p>
 
-        {% if weather %}
-          <section class="weather-card" aria-label="Current weather for {{ weather.city }}">
+        <div class="empty-state" aria-live="polite" data-weather-status>
+          <span class="empty-icon" aria-hidden="true">☀️</span>
+          <p>Your city's weather will show up here.</p>
+        </div>
+        <noscript><p class="error-message">Turn on JavaScript in your browser to see the weather.</p></noscript>
+
+        <div aria-live="polite" data-weather-result></div>
+        <template id="weather-card">
+          <section class="weather-card">
             <div class="weather-heading">
               <div>
                 <p class="card-eyebrow">RIGHT NOW</p>
-                <h2>{{ weather.city }}</h2>
-                <p class="local-time">Local time · {{ weather.local_time }}</p>
+                <h2 data-field="city"></h2>
+                <p class="local-time">Local time · <b data-field="local_time"></b></p>
               </div>
-              <span class="condition-icon" role="img" aria-label="{{ weather.condition }}">{{ weather.icon }}</span>
+              <span class="condition-icon" role="img" data-field="icon"></span>
             </div>
 
             <div class="current-weather">
-              <p class="temperature">{{ weather.temperature }}<span>°</span></p>
+              <p class="temperature"><b data-field="temperature"></b><span>°</span></p>
               <div class="condition-copy">
-                <p class="condition">{{ weather.condition }}</p>
-                <p class="feels-like">Feels like {{ weather.feels_like }}°C</p>
+                <p class="condition" data-field="condition"></p>
+                <p class="feels-like">Feels like <b data-field="feels_like"></b>°C</p>
               </div>
             </div>
 
@@ -71,29 +76,27 @@
               <div class="detail">
                 <span class="detail-icon" aria-hidden="true">💧</span>
                 <span class="detail-label">Humidity</span>
-                <strong>{{ weather.humidity }}%</strong>
+                <strong><b data-field="humidity"></b>%</strong>
               </div>
               <div class="detail">
                 <span class="detail-icon" aria-hidden="true">💨</span>
                 <span class="detail-label">Wind</span>
-                <strong>{{ weather.wind_speed }} km/h</strong>
+                <strong><b data-field="wind_speed"></b> km/h</strong>
               </div>
               <div class="detail">
                 <span class="detail-icon" aria-hidden="true">☔</span>
                 <span class="detail-label">Precipitation</span>
-                <strong>{{ weather.precipitation }} mm</strong>
+                <strong><b data-field="precipitation"></b> mm</strong>
               </div>
             </div>
           </section>
-        {% else %}
-          <div class="empty-state" aria-live="polite">
-            <span class="empty-icon" aria-hidden="true">☀️</span>
-            <p>Your city's weather will show up here.</p>
-          </div>
-        {% endif %}
+        </template>
       </section>
 
-      <footer class="footer">Weather data by Open-Meteo <span aria-hidden="true">·</span> Temperatures in °C</footer>
+      <footer class="footer">
+        Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> <span aria-hidden="true">·</span> Temperatures in °C
+        <p class="privacy-note">Your browser contacts Open-Meteo directly, so it receives your search and your internet address.</p>
+      </footer>
     </main>
   </body>
 </html>
