@@ -12,7 +12,7 @@ class WeatherAppTests(unittest.TestCase):
         self.client = app.app.test_client()
 
     def test_home_page_shows_city_search(self):
-        response = self.client.get("/")
+        response = self.client.get("/weather")
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'name="city"', response.data)
@@ -46,7 +46,7 @@ class WeatherAppTests(unittest.TestCase):
         }
         get.side_effect = [geocoding_response, weather_response]
 
-        response = self.client.post("/", data={"city": " London "})
+        response = self.client.post("/weather", data={"city": " London "})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"London, England, United Kingdom", response.data)
@@ -60,7 +60,7 @@ class WeatherAppTests(unittest.TestCase):
         geocoding_response.json.return_value = {"results": []}
         get.return_value = geocoding_response
 
-        response = self.client.post("/", data={"city": "Not a real place"})
+        response = self.client.post("/weather", data={"city": "Not a real place"})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"We couldn&#39;t find", response.data)
@@ -68,13 +68,13 @@ class WeatherAppTests(unittest.TestCase):
 
     @patch("app.requests.get", side_effect=requests.Timeout)
     def test_weather_service_timeout_shows_recoverable_error(self, get):
-        response = self.client.post("/", data={"city": "London"})
+        response = self.client.post("/weather", data={"city": "London"})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"temporarily unavailable", response.data)
 
     def test_empty_city_is_rejected(self):
-        response = self.client.post("/", data={"city": "   "})
+        response = self.client.post("/weather", data={"city": "   "})
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Enter a city", response.data)

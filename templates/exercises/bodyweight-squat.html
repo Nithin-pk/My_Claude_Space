@@ -1,0 +1,47 @@
+{# The body is a chain of joints: ankle > knee > hip > shoulder. Each group rotates
+   relative to the one before it, so the feet stay planted. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro body(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'squat-body' }}">
+    <g class="squat-shin">
+      <g transform="translate(0 -48)">
+        <g class="squat-thigh">
+          <g transform="translate(0 -50)">
+            <g class="squat-torso">
+              <path class="fig-torso" d="M0-3V-59"/>
+              <circle class="fig-head" cy="-90" r="15"/>
+              <g transform="translate(0 -62)">
+                <g class="squat-arm"><path class="fig-limb fig-limb-support" d="M0 0V-70"/></g>
+              </g>
+            </g>
+          </g>
+          <path class="fig-limb fig-limb-thick" d="M0 0V-50"/>
+        </g>
+      </g>
+      <path class="fig-limb" d="M0 0V-48"/>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo squat-demo" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="45 -8 230 230" role="img" aria-label="Side view of a person squatting: hips move back and down until the thighs are nearly level, heels stay down, then they stand back up">
+        <path class="floor-line" d="M60 216H260"/>
+        <g transform="translate(140 203)">
+          {{ body(ghost=true) }}
+          {{ body() }}
+          <path class="fig-limb" d="M-6 5H24"/>
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Hips move back and down together",
+      "Heels stay on the floor",
+      "Knees point the same way as your toes",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe in", "Sit back and down"), ("Breathe out", "Stand back up")) }}
+</div>
+{{ motion.caption("Lowest position") }}

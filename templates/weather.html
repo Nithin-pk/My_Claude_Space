@@ -11,7 +11,7 @@
   <body>
     <main class="page-shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Atmosphere home">
+        <a class="brand" href="{{ url_for('weather_page') }}" aria-label="Atmosphere home">
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>atmosphere</span>
         </a>
@@ -28,7 +28,7 @@
           <p class="subtitle">Find the current weather in any city.</p>
         </div>
 
-        <form class="search-form" method="post" action="/" role="search">
+        <form class="search-form" method="post" action="{{ url_for('weather_page') }}" role="search">
           <label class="visually-hidden" for="city">City name</label>
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input
