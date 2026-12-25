@@ -355,6 +355,22 @@ h1 {
   color: #a4dbc6;
 }
 
+.footer a {
+  color: #a4dbc6;
+}
+
+.privacy-note {
+  margin: 6px 0 0;
+}
+
+b[data-field] {
+  font-weight: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
