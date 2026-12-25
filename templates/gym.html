@@ -119,6 +119,25 @@
               </ol>
             </section>
 
+            <section class="volume-section" aria-labelledby="volume-title">
+              <div class="section-heading">
+                <div>
+                  <p class="card-eyebrow">SETS AND REPS</p>
+                  <h3 id="volume-title">How much to do</h3>
+                </div>
+              </div>
+              <dl class="volume-grid">
+                <div><dt>Sets</dt><dd>{{ exercise.volume.sets }}</dd></div>
+                <div><dt>Reps</dt><dd>{{ exercise.volume.reps }}</dd></div>
+                <div><dt>Rest</dt><dd>{{ exercise.volume.rest }}</dd></div>
+              </dl>
+              <ul class="volume-tips">
+                <li><strong>New to this?</strong> Start with 1–2 sets, and stop each set while you could still do 2 or 3 more good reps.</li>
+                <li><strong>Ready for more?</strong> {{ exercise.volume.progress }}</li>
+              </ul>
+              <p class="volume-note">A general starting point for healthy adults. Adjust it to how you feel.</p>
+            </section>
+
             <aside class="safety-note">
               <span aria-hidden="true">✳</span>
               <p><strong>Keep it comfortable.</strong> {{ exercise.safety }}</p>

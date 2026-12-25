@@ -81,6 +81,15 @@ class GymGuideTests(unittest.TestCase):
 
         self.assertEqual(len(names), len(set(names)))
 
+    def test_every_exercise_shows_sets_reps_and_rest(self):
+        for exercise in EXERCISES:
+            with self.subTest(exercise=exercise["id"]):
+                response = self.client.get("/", query_string={"exercise": exercise["name"]})
+                page = response.get_data(as_text=True)
+                for key in ("sets", "reps", "rest"):
+                    self.assertIn(f"<dd>{exercise['volume'][key]}</dd>", page)
+                self.assertIn(exercise["volume"]["progress"], page)
+
     def test_every_exercise_has_a_diagram_and_steps(self):
         for exercise in EXERCISES:
             with self.subTest(exercise=exercise["id"]):
