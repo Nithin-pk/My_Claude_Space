@@ -323,7 +323,8 @@ h1 {
 }
 
 .visual-section,
-.steps-section {
+.steps-section,
+.volume-section {
   margin-top: 26px;
 }
 
@@ -1216,6 +1217,58 @@ h1 {
   color: #9ba091;
   font-size: 12px;
   line-height: 1.6;
+}
+
+.volume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.volume-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid rgba(207, 220, 143, 0.16);
+  border-radius: 14px;
+  background: rgba(207, 220, 143, 0.06);
+}
+
+.volume-grid dt {
+  color: #a4a799;
+  font-size: 11px;
+}
+
+.volume-grid dd {
+  margin: 0;
+  color: #d3e58a;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(16px, 4vw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.volume-tips {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  color: #a9ae9d;
+  font-size: 12px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.volume-tips strong {
+  color: #e4e6d8;
+}
+
+.volume-note {
+  margin: 10px 0 0;
+  color: #8f9485;
+  font-size: 11px;
 }
 
 .safety-note {

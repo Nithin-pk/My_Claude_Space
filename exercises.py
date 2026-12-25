@@ -29,6 +29,12 @@ EXERCISES = (
                 "Breathe out and press the weights up over your chest. Stop before locking your elbows, then repeat smoothly without letting the weights collide.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "8–12",
+            "rest": "90 sec",
+            "progress": "When you can do every set of 12 with good form, move up to slightly heavier dumbbells.",
+        },
         "safety": "Start light and use a spotter for challenging weights. Stop if you feel sharp pain.",
     },
     {
@@ -56,6 +62,12 @@ EXERCISES = (
                 "Breathe in as you lower the dumbbells back to your sides with control. Keep a small bend in your elbows at the bottom.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "10–15",
+            "rest": "60 sec",
+            "progress": "When you can do every set of 15 with good form, move up to slightly heavier dumbbells.",
+        },
         "safety": "Choose a weight you can control without swinging. Stop if you feel sharp pain.",
     },
     {
@@ -83,6 +95,12 @@ EXERCISES = (
                 "Press through your whole foot and straighten your hips and knees. Finish tall without forcefully locking your knees.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "10–20",
+            "rest": "60 sec",
+            "progress": "When 20 reps feel easy, slow down the lowering part or hold a dumbbell at your chest.",
+        },
         "safety": "Use a comfortable range of motion and stop if you feel sharp pain or lose balance.",
     },
     {
@@ -115,6 +133,12 @@ EXERCISES = (
                 "Breathe in and bring the dumbbells back to shoulder level at a steady pace.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "8–12",
+            "rest": "90 sec",
+            "progress": "When you can do every set of 12 with good form, move up to slightly heavier dumbbells.",
+        },
         "safety": "Start light. If you have to lean back to finish a rep, use less weight. Stop if you feel sharp pain.",
     },
     {
@@ -148,6 +172,12 @@ EXERCISES = (
                 "Breathe in and straighten your arms with control, without rounding your back.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "8–12",
+            "rest": "90 sec",
+            "progress": "When you can do every set of 12 with good form, move up to slightly heavier dumbbells.",
+        },
         "safety": "Keep your back straight throughout. Use less weight if your back rounds or you need to swing, and stop if you feel sharp pain.",
     },
     {
@@ -180,6 +210,12 @@ EXERCISES = (
                 "Breathe out, push through your front foot and step back to the start. Repeat, then switch legs.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "8–12 each leg",
+            "rest": "60–90 sec",
+            "progress": "When 12 reps on each leg feel steady, hold a light dumbbell in each hand.",
+        },
         "safety": "Hold a wall or chair if you need help balancing. Take a smaller range of motion if it is uncomfortable, and stop if you feel sharp pain.",
     },
     {
@@ -212,6 +248,12 @@ EXERCISES = (
                 "Finish upright without leaning back. Push your hips back first, then bend your knees once the bar passes them, and return it to the floor with control.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "5–8",
+            "rest": "2–3 min",
+            "progress": "Add a small amount of weight only when every rep keeps a straight back. End the set as soon as your form slips.",
+        },
         "safety": "Learn the movement with a light bar, ideally with a trainer. Use less weight if your back rounds, and stop if you feel sharp pain.",
     },
     {
@@ -246,6 +288,12 @@ EXERCISES = (
                 "Breathe out and push the floor away until your arms are nearly straight, keeping your body in one line.",
             ),
         ),
+        "volume": {
+            "sets": "3",
+            "reps": "5–15",
+            "rest": "60–90 sec",
+            "progress": "When 15 feel easy, slow down the lowering part or raise your feet on a low, stable step.",
+        },
         "safety": "Make it easier by putting your hands on a sturdy bench or your knees on the floor. Stop if you feel sharp pain in your wrists, shoulders or back.",
     },
 )
