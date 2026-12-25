@@ -1,0 +1,48 @@
+{# The forearm counter-rotates so it stays vertical as the upper arm lifts. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro arm(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'shoulder-arm' }}">
+    <g class="shoulder-upper-arm">
+      <path class="fig-limb" d="M0 0H50"/>
+      <g transform="translate(50 0)">
+        <g class="shoulder-forearm">
+          <path class="fig-limb" d="M0 0V-46"/>
+          <g transform="translate(0 -46)">
+            <path class="fig-handle" d="M-10 0H10"/>
+            <rect class="fig-weight" x="-19" y="-11" width="10" height="22" rx="3"/>
+            <rect class="fig-weight" x="9" y="-11" width="10" height="22" rx="3"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo lift-first" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="-140 -64 280 286" role="img" aria-label="Front view of a standing person pressing dumbbells from beside the head to overhead, then lowering them">
+        <path class="floor-line" d="M-100 216H100"/>
+        <path class="fig-leg" d="M-13 106L-17 208M13 106L17 208"/>
+        <rect class="fig-chest" x="-26" y="40" width="52" height="74" rx="17"/>
+        <circle class="fig-head" cy="20" r="15"/>
+        <g transform="translate(24 53)">
+          {{ arm(ghost=true) }}
+          {{ arm() }}
+        </g>
+        <g transform="translate(-24 53) scale(-1 1)">
+          {{ arm(ghost=true) }}
+          {{ arm() }}
+        </g>
+      </svg>
+      <figcaption>Front view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Wrists stay stacked over elbows",
+      "Ribs down, no leaning back",
+      "Shoulders stay away from your ears",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe out", "Press overhead"), ("Breathe in", "Lower with control")) }}
+</div>
+{{ motion.caption("Top position") }}

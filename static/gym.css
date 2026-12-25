@@ -491,6 +491,10 @@ h1 {
   stroke-width: 15;
 }
 
+.fig-limb-far {
+  stroke: #69734a;
+}
+
 .fig-limb-support {
   stroke: #a9b673;
   stroke-width: 9;
@@ -622,6 +626,240 @@ h1 {
   36%, 44% { transform: rotate(-140deg); }
 }
 
+/* Shoulder press and row: lift first, then a slower return. */
+.fig-ghost .shoulder-upper-arm {
+  transform: rotate(-80deg);
+}
+
+.shoulder-arm .shoulder-upper-arm {
+  transform: rotate(18deg);
+  animation: shoulder-upper-arm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes shoulder-upper-arm {
+  0%, 92%, 100% { transform: rotate(18deg); }
+  36%, 44% { transform: rotate(-80deg); }
+}
+
+.fig-ghost .shoulder-forearm {
+  transform: rotate(80deg);
+}
+
+.shoulder-arm .shoulder-forearm {
+  transform: rotate(-18deg);
+  animation: shoulder-forearm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes shoulder-forearm {
+  0%, 92%, 100% { transform: rotate(-18deg); }
+  36%, 44% { transform: rotate(80deg); }
+}
+
+.fig-ghost .row-upper-arm {
+  transform: rotate(75deg);
+}
+
+.row-arm .row-upper-arm {
+  transform: rotate(0deg);
+  animation: row-upper-arm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes row-upper-arm {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  36%, 44% { transform: rotate(75deg); }
+}
+
+.fig-ghost .row-forearm {
+  transform: rotate(-75deg);
+}
+
+.row-arm .row-forearm {
+  transform: rotate(-5deg);
+  animation: row-forearm var(--rep-time) ease-in-out infinite;
+}
+
+@keyframes row-forearm {
+  0%, 92%, 100% { transform: rotate(-5deg); }
+  36%, 44% { transform: rotate(-75deg); }
+}
+
+/* Lunge: the first half steps forward and the second half lowers. The angles were
+   calculated so the feet stay planted; change them together, not one at a time. */
+.fig-ghost .lunge-hip {
+  transform: translate(56.0px, -50.0px);
+}
+
+.lunge-body .lunge-hip {
+  transform: translate(2.0px, -97.0px);
+  animation: lunge-hip var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-hip {
+  0%, 92%, 100% { transform: translate(2.0px, -97.0px); }
+  4%, 88.8% { transform: translate(5.7px, -95.7px); }
+  8%, 85.7% { transform: translate(15.0px, -92.6px); }
+  12%, 82.5% { transform: translate(27.0px, -88.5px); }
+  16%, 79.3% { transform: translate(39.0px, -84.4px); }
+  20%, 76.2% { transform: translate(48.3px, -81.3px); }
+  24%, 73% { transform: translate(52.0px, -80.0px); }
+  28%, 69.8% { transform: translate(52.3px, -77.8px); }
+  32%, 66.7% { transform: translate(53.0px, -72.2px); }
+  36%, 63.5% { transform: translate(54.0px, -65.0px); }
+  40%, 60.3% { transform: translate(55.0px, -57.8px); }
+  44%, 57.2% { transform: translate(55.7px, -52.2px); }
+  48%, 54% { transform: translate(56.0px, -50.0px); }
+}
+
+.fig-ghost .lunge-front-thigh {
+  transform: rotate(-87.7deg);
+}
+
+.lunge-body .lunge-front-thigh {
+  transform: rotate(-6.8deg);
+  animation: lunge-front-thigh var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-front-thigh {
+  0%, 92%, 100% { transform: rotate(-6.8deg); }
+  4%, 88.8% { transform: rotate(-20.1deg); }
+  8%, 85.7% { transform: rotate(-39.4deg); }
+  12%, 82.5% { transform: rotate(-54.4deg); }
+  16%, 79.3% { transform: rotate(-58.1deg); }
+  20%, 76.2% { transform: rotate(-52.0deg); }
+  24%, 73% { transform: rotate(-45.9deg); }
+  28%, 69.8% { transform: rotate(-50.9deg); }
+  32%, 66.7% { transform: rotate(-60.2deg); }
+  36%, 63.5% { transform: rotate(-70.0deg); }
+  40%, 60.3% { transform: rotate(-78.7deg); }
+  44%, 57.2% { transform: rotate(-85.1deg); }
+  48%, 54% { transform: rotate(-87.7deg); }
+}
+
+.fig-ghost .lunge-front-shin {
+  transform: rotate(90.0deg);
+}
+
+.lunge-body .lunge-front-shin {
+  transform: rotate(16.2deg);
+  animation: lunge-front-shin var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-front-shin {
+  0%, 92%, 100% { transform: rotate(16.2deg); }
+  4%, 88.8% { transform: rotate(38.5deg); }
+  8%, 85.7% { transform: rotate(63.6deg); }
+  12%, 82.5% { transform: rotate(73.4deg); }
+  16%, 79.3% { transform: rotate(63.4deg); }
+  20%, 76.2% { transform: rotate(41.6deg); }
+  24%, 73% { transform: rotate(26.4deg); }
+  28%, 69.8% { transform: rotate(35.3deg); }
+  32%, 66.7% { transform: rotate(51.2deg); }
+  36%, 63.5% { transform: rotate(66.4deg); }
+  40%, 60.3% { transform: rotate(78.7deg); }
+  44%, 57.2% { transform: rotate(86.9deg); }
+  48%, 54% { transform: rotate(90.0deg); }
+}
+
+.fig-ghost .lunge-front-foot {
+  transform: rotate(-2.3deg);
+}
+
+.lunge-body .lunge-front-foot {
+  transform: rotate(-9.5deg);
+  animation: lunge-front-foot var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-front-foot {
+  0%, 92%, 100% { transform: rotate(-9.5deg); }
+  4%, 88.8% { transform: rotate(-18.4deg); }
+  8%, 85.7% { transform: rotate(-24.3deg); }
+  12%, 82.5% { transform: rotate(-19.0deg); }
+  16%, 79.3% { transform: rotate(-5.3deg); }
+  20%, 76.2% { transform: rotate(10.3deg); }
+  24%, 73% { transform: rotate(19.6deg); }
+  28%, 69.8% { transform: rotate(15.6deg); }
+  32%, 66.7% { transform: rotate(9.1deg); }
+  36%, 63.5% { transform: rotate(3.6deg); }
+  40%, 60.3% { transform: rotate(0.0deg); }
+  44%, 57.2% { transform: rotate(-1.8deg); }
+  48%, 54% { transform: rotate(-2.3deg); }
+}
+
+.fig-ghost .lunge-rear-thigh {
+  transform: rotate(-4.3deg);
+}
+
+.lunge-body .lunge-rear-thigh {
+  transform: rotate(-6.8deg);
+  animation: lunge-rear-thigh var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-rear-thigh {
+  0%, 92%, 100% { transform: rotate(-6.8deg); }
+  4%, 88.8% { transform: rotate(-10.5deg); }
+  8%, 85.7% { transform: rotate(-12.8deg); }
+  12%, 82.5% { transform: rotate(-10.5deg); }
+  16%, 79.3% { transform: rotate(-5.1deg); }
+  20%, 76.2% { transform: rotate(0.6deg); }
+  24%, 73% { transform: rotate(3.2deg); }
+  28%, 69.8% { transform: rotate(1.5deg); }
+  32%, 66.7% { transform: rotate(-1.6deg); }
+  36%, 63.5% { transform: rotate(-4.2deg); }
+  40%, 60.3% { transform: rotate(-5.1deg); }
+  44%, 57.2% { transform: rotate(-4.7deg); }
+  48%, 54% { transform: rotate(-4.3deg); }
+}
+
+.fig-ghost .lunge-rear-shin {
+  transform: rotate(114.0deg);
+}
+
+.lunge-body .lunge-rear-shin {
+  transform: rotate(16.2deg);
+  animation: lunge-rear-shin var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-rear-shin {
+  0%, 92%, 100% { transform: rotate(16.2deg); }
+  4%, 88.8% { transform: rotate(28.2deg); }
+  8%, 85.7% { transform: rotate(44.3deg); }
+  12%, 82.5% { transform: rotate(55.7deg); }
+  16%, 79.3% { transform: rotate(61.3deg); }
+  20%, 76.2% { transform: rotate(62.6deg); }
+  24%, 73% { transform: rotate(62.5deg); }
+  28%, 69.8% { transform: rotate(67.9deg); }
+  32%, 66.7% { transform: rotate(79.7deg); }
+  36%, 63.5% { transform: rotate(92.7deg); }
+  40%, 60.3% { transform: rotate(103.7deg); }
+  44%, 57.2% { transform: rotate(111.2deg); }
+  48%, 54% { transform: rotate(114.0deg); }
+}
+
+.fig-ghost .lunge-rear-foot {
+  transform: rotate(-51.7deg);
+}
+
+.lunge-body .lunge-rear-foot {
+  transform: rotate(-9.5deg);
+  animation: lunge-rear-foot var(--rep-time) linear infinite;
+}
+
+@keyframes lunge-rear-foot {
+  0%, 92%, 100% { transform: rotate(-9.5deg); }
+  4%, 88.8% { transform: rotate(-15.5deg); }
+  8%, 85.7% { transform: rotate(-23.8deg); }
+  12%, 82.5% { transform: rotate(-30.2deg); }
+  16%, 79.3% { transform: rotate(-34.0deg); }
+  20%, 76.2% { transform: rotate(-35.5deg); }
+  24%, 73% { transform: rotate(-35.7deg); }
+  28%, 69.8% { transform: rotate(-37.3deg); }
+  32%, 66.7% { transform: rotate(-40.8deg); }
+  36%, 63.5% { transform: rotate(-44.5deg); }
+  40%, 60.3% { transform: rotate(-47.9deg); }
+  44%, 57.2% { transform: rotate(-50.6deg); }
+  48%, 54% { transform: rotate(-51.7deg); }
+}
+
 .motion-controls {
   display: flex;
   align-items: center;
@@ -668,20 +906,20 @@ h1 {
   54%, 100% { opacity: 1; }
 }
 
-.curl-demo .motion-cue-first {
-  animation-name: curl-cue-first;
+.lift-first .motion-cue-first {
+  animation-name: lift-cue-first;
 }
 
-.curl-demo .motion-cue-second {
-  animation-name: curl-cue-second;
+.lift-first .motion-cue-second {
+  animation-name: lift-cue-second;
 }
 
-@keyframes curl-cue-first {
+@keyframes lift-cue-first {
   0% { opacity: 1; }
   44%, 100% { opacity: 0.4; }
 }
 
-@keyframes curl-cue-second {
+@keyframes lift-cue-second {
   0% { opacity: 0.4; }
   44%, 100% { opacity: 1; }
 }

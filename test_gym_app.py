@@ -1,7 +1,7 @@
 import unittest
 
 import app
-from exercises import EXERCISES, suggest_exercises
+from exercises import EXERCISES, searchable_names, suggest_exercises
 
 
 class GymGuideTests(unittest.TestCase):
@@ -62,6 +62,21 @@ class GymGuideTests(unittest.TestCase):
         response = self.client.post("/", data={"exercise": "<script>x</script>"})
 
         self.assertNotIn(b"<script>x", response.data)
+
+    def test_common_names_find_the_new_exercises(self):
+        for query, name in (
+            ("shoulder press", b"<h2>Dumbbell Shoulder Press</h2>"),
+            ("bent-over row", b"<h2>Bent-Over Dumbbell Row</h2>"),
+            ("Lunges", b"<h2>Bodyweight Lunge</h2>"),
+        ):
+            with self.subTest(query=query):
+                response = self.client.post("/", data={"exercise": query})
+                self.assertIn(name, response.data)
+
+    def test_search_names_belong_to_only_one_exercise(self):
+        names = [name for item in EXERCISES for name in searchable_names(item)]
+
+        self.assertEqual(len(names), len(set(names)))
 
     def test_every_exercise_has_a_diagram_and_steps(self):
         for exercise in EXERCISES:
