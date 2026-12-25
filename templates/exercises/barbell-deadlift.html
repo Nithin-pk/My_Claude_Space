@@ -1,0 +1,51 @@
+{# A chain of joints from the planted foot: shin > thigh > torso > arm > bar. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro body(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'deadlift-body' }}">
+    <g class="deadlift-shin">
+      <path class="fig-leg" d="M0 0V-48"/>
+      <g transform="translate(0 -48)">
+        <g class="deadlift-thigh">
+          <path class="fig-leg" d="M0 0V-50"/>
+          <g transform="translate(0 -50)">
+            <g class="deadlift-torso">
+              <path class="fig-torso" d="M0-3V-59"/>
+              <circle class="fig-head" cy="-90" r="15"/>
+              <g transform="translate(0 -62)">
+                <g class="deadlift-arm">
+                  <path class="fig-limb" d="M0 0V82"/>
+                  <circle class="fig-plate" cy="82" r="24"/>
+                  <circle class="fig-weight" cy="82" r="5"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo lift-first" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="35 -8 230 230" role="img" aria-label="Side view of a person lifting a barbell from the floor to standing with a straight back, then lowering it along the same path">
+        <path class="floor-line" d="M60 216H240"/>
+        <g transform="translate(140 203)">
+          {{ body(ghost=true) }}
+          <path class="fig-leg" d="M-4 5H24"/>
+          <path class="fig-path" d="M13-16V-78"/>
+          {{ body() }}
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Back stays straight from hips to head",
+      "Bar stays close to your legs",
+      "Hips and shoulders rise together",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe out", "Stand up tall"), ("Breathe in", "Lower with control")) }}
+</div>
+{{ motion.caption("Top position") }}

@@ -182,6 +182,72 @@ EXERCISES = (
         ),
         "safety": "Hold a wall or chair if you need help balancing. Take a smaller range of motion if it is uncomfortable, and stop if you feel sharp pain.",
     },
+    {
+        "id": "barbell-deadlift",
+        "name": "Barbell Deadlift",
+        "aliases": (
+            "deadlift",
+            "deadlifts",
+            "barbell deadlifts",
+            "conventional deadlift",
+        ),
+        "equipment": "Barbell · Weight plates",
+        "targets": "Glutes · Hamstrings · Back",
+        "description": "A full-body lift that brings a barbell from the floor to standing.",
+        "steps": (
+            (
+                "Set up over the bar",
+                "Stand with feet about hip-width apart and the bar over the middle of your feet, close to your shins.",
+            ),
+            (
+                "Grip and brace",
+                "Push your hips back and bend your knees to grip the bar just outside your legs. Straighten your back, breathe in and tighten your stomach.",
+            ),
+            (
+                "Stand up with the bar",
+                "Push the floor away, keeping the bar close to your legs. Let your hips and shoulders rise together, and breathe out as you finish the lift.",
+            ),
+            (
+                "Stand tall, then lower",
+                "Finish upright without leaning back. Push your hips back first, then bend your knees once the bar passes them, and return it to the floor with control.",
+            ),
+        ),
+        "safety": "Learn the movement with a light bar, ideally with a trainer. Use less weight if your back rounds, and stop if you feel sharp pain.",
+    },
+    {
+        "id": "push-up",
+        "name": "Push-Up",
+        "aliases": (
+            "push up",
+            "push ups",
+            "pushup",
+            "pushups",
+            "press up",
+            "press ups",
+        ),
+        "equipment": "None",
+        "targets": "Chest · Shoulders · Triceps · Core",
+        "description": "A bodyweight press that also trains your core to hold a straight line.",
+        "steps": (
+            (
+                "Set your hands",
+                "Place your hands on the floor slightly wider than your shoulders, with your fingers pointing forward.",
+            ),
+            (
+                "Make a straight line",
+                "Step your feet back and tighten your stomach and glutes, so your body is straight from head to heels.",
+            ),
+            (
+                "Lower your chest",
+                "Breathe in and bend your elbows to lower your chest close to the floor. Let your elbows angle back rather than straight out.",
+            ),
+            (
+                "Push back up",
+                "Breathe out and push the floor away until your arms are nearly straight, keeping your body in one line.",
+            ),
+        ),
+        "safety": "Make it easier by putting your hands on a sturdy bench or your knees on the floor. Stop if you feel sharp pain in your wrists, shoulders or back.",
+    },
 )
 
 

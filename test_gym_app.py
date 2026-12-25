@@ -63,11 +63,14 @@ class GymGuideTests(unittest.TestCase):
 
         self.assertNotIn(b"<script>x", response.data)
 
-    def test_common_names_find_the_new_exercises(self):
+    def test_common_names_find_the_right_exercise(self):
         for query, name in (
             ("shoulder press", b"<h2>Dumbbell Shoulder Press</h2>"),
             ("bent-over row", b"<h2>Bent-Over Dumbbell Row</h2>"),
             ("Lunges", b"<h2>Bodyweight Lunge</h2>"),
+            ("deadlift", b"<h2>Barbell Deadlift</h2>"),
+            ("push-ups", b"<h2>Push-Up</h2>"),
+            ("pushup", b"<h2>Push-Up</h2>"),
         ):
             with self.subTest(query=query):
                 response = self.client.post("/", data={"exercise": query})
