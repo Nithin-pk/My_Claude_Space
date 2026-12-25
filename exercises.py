@@ -85,6 +85,103 @@ EXERCISES = (
         ),
         "safety": "Use a comfortable range of motion and stop if you feel sharp pain or lose balance.",
     },
+    {
+        "id": "dumbbell-shoulder-press",
+        "name": "Dumbbell Shoulder Press",
+        "aliases": (
+            "shoulder press",
+            "overhead press",
+            "dumbbell overhead press",
+            "standing shoulder press",
+        ),
+        "equipment": "Pair of dumbbells",
+        "targets": "Shoulders · Triceps · Upper chest",
+        "description": "A standing press that moves the dumbbells from shoulder level to overhead.",
+        "steps": (
+            (
+                "Set your stance",
+                "Stand with feet about hip-width apart. Bring the dumbbells up beside your shoulders with your elbows bent and slightly in front of your body.",
+            ),
+            (
+                "Brace your body",
+                "Gently tighten your stomach and keep your ribs down. Keep your wrists straight and stacked over your elbows.",
+            ),
+            (
+                "Press overhead",
+                "Breathe out and press the weights up until your arms are nearly straight. Keep them over your shoulders without letting them collide.",
+            ),
+            (
+                "Lower with control",
+                "Breathe in and bring the dumbbells back to shoulder level at a steady pace.",
+            ),
+        ),
+        "safety": "Start light. If you have to lean back to finish a rep, use less weight. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "bent-over-dumbbell-row",
+        "name": "Bent-Over Dumbbell Row",
+        "aliases": (
+            "bent over row",
+            "bent over rows",
+            "dumbbell row",
+            "dumbbell bent over row",
+            "row",
+        ),
+        "equipment": "Pair of dumbbells",
+        "targets": "Upper back · Lats · Biceps",
+        "description": "A pulling exercise that works the back while you hold a steady forward lean.",
+        "steps": (
+            (
+                "Hinge forward",
+                "Stand with feet about hip-width apart and knees softly bent. Push your hips back and lean forward, keeping your back straight.",
+            ),
+            (
+                "Let your arms hang",
+                "Hold the dumbbells below your shoulders with palms facing each other. Look at the floor a little way ahead so your neck stays in line with your back.",
+            ),
+            (
+                "Pull your elbows back",
+                "Breathe out and pull the weights toward your lower ribs. Keep your elbows close to your body and your torso still.",
+            ),
+            (
+                "Lower slowly",
+                "Breathe in and straighten your arms with control, without rounding your back.",
+            ),
+        ),
+        "safety": "Keep your back straight throughout. Use less weight if your back rounds or you need to swing, and stop if you feel sharp pain.",
+    },
+    {
+        "id": "bodyweight-lunge",
+        "name": "Bodyweight Lunge",
+        "aliases": (
+            "lunge",
+            "lunges",
+            "forward lunge",
+            "bodyweight lunges",
+        ),
+        "equipment": "None",
+        "targets": "Quadriceps · Glutes · Hamstrings",
+        "description": "A forward step and controlled lower that trains one leg at a time.",
+        "steps": (
+            (
+                "Stand tall",
+                "Stand with feet about hip-width apart and hands on your hips. Look straight ahead.",
+            ),
+            (
+                "Step forward",
+                "Take a comfortable step forward and plant your whole front foot. Let your back heel lift off the floor.",
+            ),
+            (
+                "Lower straight down",
+                "Breathe in and bend both knees to about 90 degrees, or as low as is comfortable. Keep your front knee in line with your toes.",
+            ),
+            (
+                "Push back to standing",
+                "Breathe out, push through your front foot and step back to the start. Repeat, then switch legs.",
+            ),
+        ),
+        "safety": "Hold a wall or chair if you need help balancing. Take a smaller range of motion if it is uncomfortable, and stop if you feel sharp pain.",
+    },
 )
 
 

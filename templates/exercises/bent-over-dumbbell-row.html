@@ -1,0 +1,46 @@
+{# The body stays still; only the arm moves, with the forearm hanging down. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro arm(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'row-arm' }}">
+    <g class="row-upper-arm">
+      <g transform="translate(0 42)">
+        <g class="row-forearm">
+          <path class="fig-limb" d="M0 0V40"/>
+          <g transform="translate(0 40)">
+            <circle class="fig-weight" r="13"/>
+            <circle class="fig-weight-detail" r="4"/>
+          </g>
+        </g>
+      </g>
+      <path class="fig-limb" d="M0 0V42"/>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo lift-first" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="35 32 230 190" role="img" aria-label="Side view of a person leaning forward with a straight back, pulling dumbbells from below the shoulders up toward the lower ribs">
+        <path class="floor-line" d="M60 216H240"/>
+        <g transform="translate(140 203)">
+          <path class="fig-leg" d="M-4 5H24M0 0L6.7-47.5L-18.3-90.8"/>
+          <path class="fig-torso" d="M-16-92L32-122"/>
+          <circle class="fig-head" cx="60" cy="-139" r="15"/>
+          <g transform="translate(34 -121)">
+            {{ arm(ghost=true) }}
+            <path class="fig-path" d="M0 82A42 42 0 0 1-40.6 50.9"/>
+            {{ arm() }}
+          </g>
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Back stays straight and still",
+      "Elbows travel back, close to your body",
+      "Knees stay softly bent",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe out", "Pull elbows back"), ("Breathe in", "Lower slowly")) }}
+</div>
+{{ motion.caption("Top position") }}

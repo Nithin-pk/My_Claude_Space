@@ -1,0 +1,48 @@
+{# The hips move, and each leg hangs from them: thigh > shin > foot. Angles are in gym.css. #}
+{% import "exercises/_motion.html" as motion %}
+{% macro leg(side, limb="") %}
+  <g class="lunge-{{ side }}-thigh">
+    <g transform="translate(0 50)">
+      <g class="lunge-{{ side }}-shin">
+        <g transform="translate(0 48)">
+          <g class="lunge-{{ side }}-foot"><path class="fig-limb {{ limb }}" d="M-4 5H22"/></g>
+        </g>
+        <path class="fig-limb {{ limb }}" d="M0 0V48"/>
+      </g>
+    </g>
+    <path class="fig-limb fig-limb-thick {{ limb }}" d="M0 0V50"/>
+  </g>
+{% endmacro %}
+{% macro body(ghost=false) %}
+  <g class="{{ 'fig-ghost' if ghost else 'lunge-body' }}">
+    <g class="lunge-hip">
+      {{ leg("rear", "fig-limb-far") }}
+      <path class="fig-torso" d="M0-3V-59"/>
+      <circle class="fig-head" cy="-90" r="15"/>
+      {{ leg("front") }}
+      <path class="fig-limb fig-limb-support" d="M0-58L-15-32L4-12"/>
+    </g>
+  </g>
+{% endmacro %}
+
+<div class="motion-demo" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="40 -6 230 228" role="img" aria-label="Side view of a person stepping forward, lowering until both knees are bent to about 90 degrees, then pushing back to standing">
+        <path class="floor-line" d="M55 216H255"/>
+        <g transform="translate(95 203)">
+          {{ body(ghost=true) }}
+          {{ body() }}
+        </g>
+      </svg>
+      <figcaption>Side view</figcaption>
+    </figure>
+    {{ motion.checkpoints((
+      "Front heel stays on the floor",
+      "Back knee lowers toward the floor",
+      "Torso stays tall",
+    )) }}
+  </div>
+  {{ motion.controls(("Breathe in", "Step and lower"), ("Breathe out", "Push back up")) }}
+</div>
+{{ motion.caption("Lowest position") }}
