@@ -1,4 +1,6 @@
+import time
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 from flask import Flask, redirect, render_template, request, url_for
@@ -9,6 +11,11 @@ app = Flask(__name__)
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+
+WEATHER_CACHE_SECONDS = 10 * 60
+WEATHER_CACHE_MAX_CITIES = 200
+# Maps a city search to (time saved, weather). Each server process has its own copy.
+weather_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 
 WEATHER_CONDITIONS = {
     0: ("Clear sky", "☀️"),
@@ -116,6 +123,37 @@ def get_current_weather(city: str) -> dict[str, Any] | None:
     }
 
 
+def get_cached_weather(city: str) -> dict[str, Any] | None:
+    """Reuse recent results so repeat searches don't use up the service's limit."""
+    key = " ".join(city.casefold().split())
+    now = time.monotonic()
+    saved = weather_cache.get(key)
+    if saved and now - saved[0] < WEATHER_CACHE_SECONDS:
+        return saved[1]
+
+    weather = get_current_weather(city)
+    if weather is not None:
+        weather_cache.pop(key, None)
+        if len(weather_cache) >= WEATHER_CACHE_MAX_CITIES:
+            weather_cache.clear()
+        weather_cache[key] = (now, weather)
+    return weather
+
+
+def log_weather_error(error: requests.RequestException) -> None:
+    # The full URL is left out because it contains what the visitor searched for.
+    response = error.response
+    if response is None:
+        app.logger.warning("Weather request failed: %s", type(error).__name__)
+    else:
+        app.logger.warning(
+            "Weather request failed: HTTP %s from %s: %r",
+            response.status_code,
+            urlsplit(response.url).hostname,
+            response.text[:200],
+        )
+
+
 @app.route("/weather", methods=["GET", "POST"])
 def weather_page():
     city = ""
@@ -130,12 +168,17 @@ def weather_page():
             error = "City names must be 100 characters or fewer."
         else:
             try:
-                weather = get_current_weather(city)
+                weather = get_cached_weather(city)
                 if weather is None:
                     error = f"We couldn't find “{city}”. Check the spelling and try again."
-            except requests.RequestException:
-                error = "Weather data is temporarily unavailable. Please try again shortly."
-            except (TypeError, ValueError):
+            except requests.RequestException as exc:
+                log_weather_error(exc)
+                if exc.response is not None and exc.response.status_code == 429:
+                    error = "The free weather service has reached its usage limit. Please try again later."
+                else:
+                    error = "Weather data is temporarily unavailable. Please try again shortly."
+            except (TypeError, ValueError) as exc:
+                app.logger.warning("Weather data could not be read: %s", type(exc).__name__)
                 error = "We couldn't read the weather data. Please try again shortly."
 
     return render_template("weather.html", city=city, weather=weather, error=error)
