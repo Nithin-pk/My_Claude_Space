@@ -8,6 +8,7 @@
     <title>Form / Guide — Gym Exercise Guide</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='gym.css') }}">
     <script src="{{ url_for('static', filename='gym.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='workout.js') }}" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -90,6 +91,19 @@
               </ul>
             {% endif %}
 
+            <section class="set-tracker" aria-labelledby="tracker-title" data-tracker="{{ tracker.key }}" data-rest="{{ tracker.rest }}" hidden>
+              <div class="plan-heading">
+                <h3 id="tracker-title">Tick off your sets</h3>
+                <span class="tracker-status" role="status" data-tracker-status></span>
+              </div>
+              <div class="set-buttons">
+                {% for number in range(1, tracker.sets + 1) %}
+                  <button type="button" data-set="{{ number }}" aria-pressed="false"><span class="tick-mark" aria-hidden="true">✓</span> Set {{ number }}</button>
+                {% endfor %}
+                <button class="start-rest" type="button" data-start-rest>Rest {{ "%d:%02d"|format(tracker.rest // 60, tracker.rest % 60) }}</button>
+              </div>
+            </section>
+
             <section class="visual-section" aria-labelledby="visual-title">
               <div class="section-heading">
                 <div>
@@ -156,34 +170,43 @@
           </article>
         {% else %}
           {% for workout, items in workout_plan %}
-            <section class="plan-card" aria-labelledby="workout-{{ loop.index }}">
+            {% set slug = workout_slug(workout) %}
+            <section class="plan-card" aria-labelledby="workout-{{ loop.index }}" data-workout>
               <div class="plan-heading">
                 <h2 id="workout-{{ loop.index }}">{{ workout }}</h2>
-                <span class="step-count">{{ items|length }} exercises</span>
+                <div class="plan-progress">
+                  <button class="clear-ticks" type="button" aria-label="Clear {{ workout }} ticks" data-clear hidden>Clear</button>
+                  <span class="step-count" data-progress>{{ items|length }} exercises</span>
+                </div>
               </div>
               <ol class="plan-list">
                 {% for id, amount, weight in items %}
                   <li>
-                    <a href="{{ url_for('gym', exercise=exercises_by_id[id].name) }}">
-                      <span class="plan-name">{{ exercises_by_id[id].name }}{% if weight %}<small>{{ weight }}</small>{% endif %}</span>
-                      <span class="plan-amount">{{ amount }}</span>
+                    <button class="tick" type="button" data-tick="{{ slug }}/{{ id }}" data-sets="{{ amount.split(' × ')[0] }}" aria-pressed="false" aria-label="{{ exercises_by_id[id].name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
+                    <a href="{{ url_for('gym', exercise=exercises_by_id[id].name, workout=slug) }}">
+                      <span class="plan-name">{{ exercises_by_id[id].name }}{% if weight %}<small>{{ weight }}</small>{% endif %}<small class="partial" data-partial hidden></small></span>
+                      <span class="plan-amount">{{ amount|replace(" × ", "\u00a0×\u00a0") }}</span>
                     </a>
                   </li>
                 {% endfor %}
               </ol>
             </section>
           {% endfor %}
-          <section class="plan-card" aria-labelledby="more-title">
+          <section class="plan-card" aria-labelledby="more-title" data-workout>
             <div class="plan-heading">
               <h2 id="more-title">More exercises</h2>
-              <span class="step-count">{{ more_exercises|length }} exercises</span>
+              <div class="plan-progress">
+                <button class="clear-ticks" type="button" aria-label="Clear ticks for more exercises" data-clear hidden>Clear</button>
+                <span class="step-count" data-progress>{{ more_exercises|length }} exercises</span>
+              </div>
             </div>
             <ul class="plan-list">
               {% for item in more_exercises %}
                 <li>
+                  <button class="tick" type="button" data-tick="more/{{ item.id }}" data-sets="{{ item.volume.sets }}" aria-pressed="false" aria-label="{{ item.name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
                   <a href="{{ url_for('gym', exercise=item.name) }}">
-                    <span class="plan-name">{{ item.name }}</span>
-                    <span class="plan-amount">{{ item.volume.sets }} × {{ item.volume.reps }}</span>
+                    <span class="plan-name">{{ item.name }}<small class="partial" data-partial hidden></small></span>
+                    <span class="plan-amount">{{ item.volume.sets }}&nbsp;×&nbsp;{{ item.volume.reps }}</span>
                   </a>
                 </li>
               {% endfor %}
@@ -192,7 +215,22 @@
         {% endif %}
       </section>
 
-      <footer class="footer">Built for learning good movement <span aria-hidden="true">·</span> Move at your own pace</footer>
+      <footer class="footer">Built for learning good movement <span aria-hidden="true">·</span> Move at your own pace
+        <p class="storage-note">Ticks are saved only on this device and clear after 12 hours.</p>
+      </footer>
     </main>
+
+    <section class="rest-timer" aria-label="Rest timer" data-rest-timer hidden>
+      <div class="rest-timer-text">
+        <span data-timer-label>Rest</span>
+        <strong role="timer" data-timer-time>0:00</strong>
+      </div>
+      <div class="rest-timer-buttons">
+        <button type="button" data-timer-add>+15 sec</button>
+        <button type="button" data-timer-pause>Pause</button>
+        <button type="button" data-timer-close>Skip</button>
+      </div>
+    </section>
+    <p class="visually-hidden" role="status" data-timer-news></p>
   </body>
 </html>

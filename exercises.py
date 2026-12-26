@@ -1013,6 +1013,28 @@ WORKOUT_PLAN = (
 EXERCISES_BY_ID = {exercise["id"]: exercise for exercise in EXERCISES}
 
 
+def workout_slug(workout: str) -> str:
+    return normalize(workout).replace(" ", "-")
+
+
+def rest_seconds(rest: str) -> int:
+    """Turn a rest time such as "60–90 sec" or "2–3 min" into its shorter number of seconds."""
+    shortest = int(re.match(r"\d+", rest)[0])
+    return shortest * 60 if rest.endswith("min") else shortest
+
+
+def set_tracker(exercise: dict[str, Any], workout: str = "") -> dict[str, Any]:
+    """Describe the sets to tick off, for the chosen workout if the exercise is in it."""
+    entries = {workout_slug(entry["workout"]): entry for entry in plan_entries(exercise["id"])}
+    slug = workout if workout in entries else next(iter(entries), "more")
+    sets = entries[slug]["amount"].split(" × ")[0] if slug in entries else exercise["volume"]["sets"]
+    return {
+        "key": f"{slug}/{exercise['id']}",
+        "sets": int(sets),
+        "rest": rest_seconds(exercise["volume"]["rest"]),
+    }
+
+
 def plan_entries(exercise_id: str) -> list[dict[str, str]]:
     """List where an exercise appears in the workout plan."""
     return [

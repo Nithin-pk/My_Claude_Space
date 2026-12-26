@@ -1443,7 +1443,182 @@ h1 {
   list-style: none;
 }
 
+.plan-list li {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.tick {
+  display: grid;
+  width: 52px;
+  min-height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.tick,
+.set-buttons button,
+.rest-timer button {
+  border: 1px solid rgba(207, 220, 143, 0.35);
+  border-radius: 13px;
+  background: transparent;
+  color: #d3e58a;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tick .tick-mark {
+  font-size: 22px;
+}
+
+[aria-pressed="false"] .tick-mark {
+  opacity: 0.25;
+}
+
+.tick[aria-pressed="true"],
+.set-buttons [aria-pressed="true"] {
+  background: #cfdc8f;
+  color: #202318;
+}
+
+.tick:focus-visible,
+.clear-ticks:focus-visible,
+.set-buttons button:focus-visible,
+.rest-timer button:focus-visible {
+  outline: 2px solid #eff3d7;
+  outline-offset: 3px;
+}
+
+.is-done .plan-name {
+  color: #a4a799;
+  text-decoration: line-through;
+}
+
+.plan-name .partial {
+  color: #d3e58a;
+}
+
+.plan-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clear-ticks {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #bdc2ad;
+  cursor: pointer;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.set-tracker {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(207, 220, 143, 0.2);
+  border-radius: 15px;
+}
+
+.set-tracker h3 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+
+.tracker-status {
+  color: #a9ae9d;
+  font-size: 15px;
+  text-align: right;
+}
+
+.set-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.set-buttons button {
+  min-height: 52px;
+  padding: 0 18px;
+  font-size: 17px;
+}
+
+.set-buttons .start-rest {
+  border-style: dashed;
+}
+
+.rest-timer {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 32px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(207, 220, 143, 0.35);
+  background: #22261c;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.rest-timer-text {
+  display: grid;
+  color: #bdc2ad;
+  font-size: 14px;
+}
+
+.rest-timer-text strong {
+  color: #f4f3ed;
+  font-family: Manrope, sans-serif;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.rest-timer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.rest-timer button {
+  min-height: 48px;
+  padding: 0 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.rest-timer.is-finished {
+  background: #cfdc8f;
+}
+
+.rest-timer.is-finished .rest-timer-text,
+.rest-timer.is-finished strong,
+.rest-timer.is-finished button {
+  border-color: #202318;
+  color: #202318;
+}
+
+.has-timer .page-shell {
+  padding-bottom: 120px;
+}
+
+.storage-note {
+  margin: 6px 0 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .plan-list a {
+  min-width: 0;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
