@@ -48,6 +48,15 @@ MUSCLES = {
     "hammer-curl": (("biceps",), ("forearms",)),
     "farmers-walk": (("forearms",), ("core", "upper_back", "quads", "calves")),
     "side-plank": (("obliques",), ("shoulders", "glutes")),
+    "man-maker": (("chest", "upper_back", "shoulders", "quads"), ("core", "triceps", "glutes")),
+    "push-press": (("shoulders",), ("triceps", "quads", "glutes")),
+    "thruster": (("quads", "glutes", "shoulders"), ("triceps", "core")),
+    "squat-clean": (("quads", "glutes"), ("hamstrings", "upper_back", "shoulders")),
+    "alternating-plank-row": (("upper_back", "lats", "core"), ("biceps", "shoulders")),
+    "clean-and-jerk": (("quads", "glutes", "shoulders"), ("hamstrings", "upper_back", "triceps")),
+    "power-snatch": (("glutes", "hamstrings", "shoulders"), ("upper_back", "quads")),
+    "sit-up": (("core",), ()),
+    "box-jump": (("quads", "glutes"), ("hamstrings", "calves")),
 }
 
 # Ellipses (cx, cy, rx, ry) drawn along a body part. x runs from the hip or shoulder

@@ -542,7 +542,8 @@ h1 {
   animation-name: muscle-hold;
 }
 
-.timing-cycle .fig-muscle {
+.timing-cycle .fig-muscle,
+.timing-flow .fig-muscle {
   animation: none;
 }
 
@@ -605,6 +606,12 @@ h1 {
 .fig-machine {
   stroke: #a9ae9d;
   stroke-width: 6;
+}
+
+.fig-box {
+  fill: #3d4330;
+  stroke: #7a825c;
+  stroke-width: 3;
 }
 
 .fig-ground {
