@@ -47,7 +47,7 @@ input {
 .brand {
   gap: 10px;
   color: #f4f3ed;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.04em;
   text-decoration: none;
@@ -61,7 +61,7 @@ input {
   border: 1px solid rgba(207, 220, 143, 0.46);
   border-radius: 9px;
   color: #cfdc8f;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .brand-muted {
@@ -71,7 +71,7 @@ input {
 
 .weather-link {
   color: #b9bdab;
-  font-size: 12px;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -80,7 +80,7 @@ input {
 }
 
 .guide {
-  width: min(100%, 760px);
+  width: min(100%, 860px);
   margin: auto;
   padding: 48px 0;
 }
@@ -93,7 +93,7 @@ input {
 .eyebrow,
 .card-eyebrow {
   color: #cfdc8f;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -127,7 +127,7 @@ h1 {
 .subtitle {
   margin: 10px 0 0;
   color: #a4a799;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -157,7 +157,7 @@ h1 {
   outline: 0;
   background: transparent;
   color: #f4f3ed;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .search-form input::placeholder {
@@ -181,7 +181,7 @@ h1 {
   background: #cfdc8f;
   color: #202318;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   transition: background 130ms ease, transform 130ms ease;
 }
@@ -196,7 +196,7 @@ h1 {
 
 .search-form button:focus-visible,
 .quick-picks a:focus-visible,
-.welcome-chips a:focus-visible {
+.plan-list a:focus-visible {
   outline: 2px solid #eff3d7;
   outline-offset: 3px;
 }
@@ -208,7 +208,7 @@ h1 {
   gap: 8px;
   margin: 13px 4px 0;
   color: #919587;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .quick-picks a {
@@ -227,7 +227,7 @@ h1 {
 .error-message {
   margin: 15px 4px 0;
   color: #ffadb2;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -246,7 +246,7 @@ h1 {
 }
 
 .exercise-card,
-.welcome-card {
+.plan-card {
   margin-top: 22px;
   padding: clamp(20px, 5vw, 30px);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -267,7 +267,7 @@ h1 {
 .card-eyebrow {
   margin-bottom: 8px;
   color: #aeba74;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .exercise-heading h2 {
@@ -279,7 +279,7 @@ h1 {
 .exercise-description {
   margin: 0;
   color: #9fa394;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -313,12 +313,12 @@ h1 {
 
 .exercise-meta span {
   color: #8f9485;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .exercise-meta strong {
   color: #e4e6d8;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -342,7 +342,7 @@ h1 {
 
 .section-heading h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   letter-spacing: -0.035em;
 }
 
@@ -351,7 +351,7 @@ h1 {
   align-items: center;
   gap: 6px;
   color: #989d8f;
-  font-size: 10px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -419,7 +419,7 @@ h1 {
 .motion-checkpoints h4 {
   margin-bottom: 10px;
   color: #eeefe8;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .motion-checkpoints ul {
@@ -428,7 +428,7 @@ h1 {
   margin: 0;
   padding-left: 17px;
   color: #b4b9a6;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -449,7 +449,7 @@ h1 {
 .motion-views figcaption {
   margin-top: 4px;
   color: #989d8f;
-  font-size: 11px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -516,6 +516,34 @@ h1 {
   fill: rgba(244, 243, 237, 0.22);
   stroke: #f4f3ed;
   stroke-width: 4;
+}
+
+.fig-cable {
+  fill: none;
+  stroke: #a9ae9d;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.fig-machine,
+.fig-pad-line,
+.fig-ground {
+  fill: none;
+  stroke: #7a825c;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 12;
+}
+
+.fig-machine {
+  stroke: #a9ae9d;
+  stroke-width: 6;
+}
+
+.fig-ground {
+  stroke: #565c45;
+  stroke-dasharray: 10 10;
+  stroke-width: 3;
 }
 
 .fig-weight-detail {
@@ -1064,7 +1092,7 @@ h1 {
   border-radius: 10px;
   background: rgba(207, 220, 143, 0.14);
   color: #d6d9c8;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .motion-cue strong {
@@ -1108,6 +1136,37 @@ h1 {
   44%, 100% { opacity: 1; }
 }
 
+/* Holds switch cue once the body is up; walking keeps both cues lit. */
+.timing-hold .motion-cue-first {
+  animation-name: hold-cue-first;
+}
+
+.timing-hold .motion-cue-second {
+  animation-name: hold-cue-second;
+}
+
+@keyframes hold-cue-first {
+  0% { opacity: 1; }
+  22%, 100% { opacity: 0.4; }
+}
+
+@keyframes hold-cue-second {
+  0% { opacity: 0.4; }
+  22%, 100% { opacity: 1; }
+}
+
+.timing-hold {
+  --rep-time: 8s;
+}
+
+.timing-cycle {
+  --rep-time: 2.2s;
+}
+
+.timing-cycle .motion-cue {
+  animation: none;
+}
+
 .motion-demo.is-paused * {
   animation-play-state: paused;
 }
@@ -1121,7 +1180,7 @@ h1 {
   background: transparent;
   color: #d3e58a;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -1145,7 +1204,7 @@ h1 {
   gap: 12px;
   padding: 0 16px 14px;
   color: #838879;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1201,21 +1260,21 @@ h1 {
   background: rgba(207, 220, 143, 0.1);
   color: #d4e294;
   font-family: Manrope, sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .step-card h4 {
   margin: 1px 0 5px;
   color: #eeefe8;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .step-card p {
   margin: 0;
   color: #9ba091;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -1238,7 +1297,7 @@ h1 {
 
 .volume-grid dt {
   color: #a4a799;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .volume-grid dd {
@@ -1256,7 +1315,7 @@ h1 {
   margin: 14px 0 0;
   padding: 0;
   color: #a9ae9d;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   list-style: none;
 }
@@ -1268,7 +1327,7 @@ h1 {
 .volume-note {
   margin: 10px 0 0;
   color: #8f9485;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .safety-note {
@@ -1288,77 +1347,92 @@ h1 {
 
 .safety-note p {
   margin: 0;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
 .safety-note strong {
   color: #d6d9c8;
 }
-
-.welcome-card {
-  padding: 27px;
-  text-align: center;
+.plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.welcome-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 14px;
-  place-items: center;
-  border: 1px solid rgba(207, 220, 143, 0.2);
-  border-radius: 16px;
-  color: #d0dc93;
-  font-size: 25px;
-}
-
-.welcome-card h2 {
-  margin-bottom: 8px;
-  font-size: 20px;
+.plan-heading h2 {
+  margin: 0;
+  font-size: 24px;
   letter-spacing: -0.04em;
 }
 
-.welcome-card > p {
-  max-width: 400px;
-  margin: 0 auto;
-  color: #9da293;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.welcome-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.plan-list {
+  display: grid;
   gap: 8px;
-  margin-top: 19px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.welcome-chips a {
+.plan-list a {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 11px;
-  color: #d3d7c2;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #f0f1e9;
+  font-size: 17px;
   text-decoration: none;
 }
 
-.welcome-chips a:hover {
-  border-color: rgba(207, 220, 143, 0.28);
-  background: rgba(207, 220, 143, 0.06);
+.plan-list a:hover {
+  border-color: rgba(207, 220, 143, 0.35);
+  background: rgba(207, 220, 143, 0.07);
 }
 
-.welcome-chips a span {
-  color: #cfdc8f;
+.plan-name small {
+  display: block;
+  margin-top: 3px;
+  color: #a4a799;
+  font-size: 14px;
+}
+
+.plan-amount {
+  color: #d3e58a;
+  font-weight: 600;
+  text-align: right;
+}
+
+.plan-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: #d6d9c8;
+  font-size: 15px;
+  list-style: none;
+}
+
+.plan-tags li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(207, 220, 143, 0.12);
+}
+
+.plan-tags strong {
+  margin-right: 4px;
+  color: #d3e58a;
 }
 
 .footer {
   color: #767b6e;
-  font-size: 10px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -1395,7 +1469,7 @@ h1 {
   .search-form button {
     gap: 6px;
     padding: 0 11px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .exercise-meta,

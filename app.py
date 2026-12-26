@@ -1,6 +1,15 @@
 from flask import Flask, redirect, render_template, request, url_for
 
-from exercises import EXERCISES, find_exercise, suggest_exercises
+from diagrams import DIAGRAMS
+from exercises import (
+    EXERCISES,
+    EXERCISES_BY_ID,
+    WORKOUT_PLAN,
+    exercises_outside_plan,
+    find_exercise,
+    plan_entries,
+    suggest_exercises,
+)
 
 app = Flask(__name__)
 
@@ -43,6 +52,11 @@ def gym():
         error=error,
         suggestions=suggestions,
         exercises=EXERCISES,
+        exercises_by_id=EXERCISES_BY_ID,
+        workout_plan=WORKOUT_PLAN,
+        more_exercises=exercises_outside_plan(),
+        diagram=DIAGRAMS.get(exercise["id"]) if exercise else None,
+        in_plan=plan_entries(exercise["id"]) if exercise else [],
     )
 
 

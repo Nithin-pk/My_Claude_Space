@@ -1,7 +1,7 @@
 import unittest
 
 import app
-from exercises import EXERCISES, searchable_names, suggest_exercises
+from exercises import EXERCISES, EXERCISES_BY_ID, WORKOUT_PLAN, searchable_names, suggest_exercises
 
 
 class GymGuideTests(unittest.TestCase):
@@ -48,7 +48,8 @@ class GymGuideTests(unittest.TestCase):
 
     def test_partial_name_is_suggested(self):
         self.assertEqual(
-            [item["id"] for item in suggest_exercises("curl")], ["dumbbell-biceps-curl"]
+            [item["id"] for item in suggest_exercises("curl")],
+            ["dumbbell-biceps-curl", "hammer-curl"],
         )
 
     def test_unrelated_or_symbol_only_search_has_no_suggestions(self):
@@ -89,6 +90,37 @@ class GymGuideTests(unittest.TestCase):
                 for key in ("sets", "reps", "rest"):
                     self.assertIn(f"<dd>{exercise['volume'][key]}</dd>", page)
                 self.assertIn(exercise["volume"]["progress"], page)
+
+    def test_home_page_lists_every_exercise(self):
+        page = self.client.get("/").get_data(as_text=True)
+
+        for exercise in EXERCISES:
+            self.assertIn(f'<span class="plan-name">{exercise["name"]}', page)
+
+    def test_workout_plan_is_complete_and_matches_the_guides(self):
+        self.assertEqual(
+            [(name, len(items)) for name, items in WORKOUT_PLAN],
+            [("Upper Body", 7), ("Lower Body", 7), ("Full Body and Core", 7)],
+        )
+        for _, items in WORKOUT_PLAN:
+            for exercise_id, amount, weight in items:
+                if weight == "Light":
+                    continue
+                with self.subTest(exercise=exercise_id):
+                    volume = EXERCISES_BY_ID[exercise_id]["volume"]
+                    self.assertEqual(amount, f"{volume['sets']} × {volume['reps']}")
+
+    def test_guide_shows_each_place_in_the_plan(self):
+        page = self.client.get("/?exercise=goblet+squat").get_data(as_text=True)
+
+        self.assertIn("<strong>Lower Body</strong> 3 × 12", page)
+        self.assertIn("<strong>Full Body and Core</strong> 2 × 12 · Light", page)
+
+    def test_apostrophes_do_not_matter_in_search(self):
+        for query in ("farmer's walk", "Farmer’s Walk", "farmers walk"):
+            with self.subTest(query=query):
+                page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
+                self.assertIn("<h2>Farmer’s Walk</h2>", page)
 
     def test_every_exercise_has_a_diagram_and_steps(self):
         for exercise in EXERCISES:
