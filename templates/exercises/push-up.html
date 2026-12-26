@@ -4,14 +4,14 @@
   <g class="{{ 'fig-ghost' if ghost else 'pushup-body' }}">
     <g class="pushup-line">
       <path class="fig-leg" d="M0 0L5-22L97-61"/>
-      <path class="fig-torso" d="M100-62.5L152-84.7"/>
+      <path class="fig-torso" d="M100-62.5L152-84.7"/><g transform="translate(97 -61) rotate(-23)">{{ muscles("torso") }}</g>
       <circle class="fig-head" cx="183" cy="-98" r="15"/>
       <g transform="translate(155 -86)">
         <g class="pushup-upper-arm">
           <g transform="translate(0 43)">
             <g class="pushup-forearm"><path class="fig-limb" d="M0 0V43"/></g>
           </g>
-          <path class="fig-limb" d="M0 0V43"/>
+          <path class="fig-limb" d="M0 0V43"/><g transform="rotate(90)">{{ muscles("upper_arm") }}</g>
         </g>
       </g>
     </g>

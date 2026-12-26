@@ -99,6 +99,12 @@
               </div>
 
               <div class="diagram-panel">
+                <p class="muscle-key">
+                  <span><i></i> <strong>Main muscles</strong> {{ muscle_names.main }}</span>
+                  {% if muscle_names.helping %}
+                    <span><i class="muscle-key-helping"></i> <strong>Also working</strong> {{ muscle_names.helping }}</span>
+                  {% endif %}
+                </p>
                 {% include "exercises/_figure.html" if diagram else "exercises/" ~ exercise.id ~ ".html" %}
               </div>
             </section>

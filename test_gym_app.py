@@ -2,6 +2,7 @@ import unittest
 
 import app
 from exercises import EXERCISES, EXERCISES_BY_ID, WORKOUT_PLAN, searchable_names, suggest_exercises
+from muscles import LABELS, MUSCLES, SHAPES
 
 
 class GymGuideTests(unittest.TestCase):
@@ -121,6 +122,24 @@ class GymGuideTests(unittest.TestCase):
             with self.subTest(query=query):
                 page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
                 self.assertIn("<h2>Farmer’s Walk</h2>", page)
+
+    def test_every_exercise_highlights_and_names_its_muscles(self):
+        self.assertEqual(set(MUSCLES), set(EXERCISES_BY_ID))
+        for exercise in EXERCISES:
+            page = self.client.get("/", query_string={"exercise": exercise["name"]}).get_data(as_text=True)
+            self.assertNotIn("[[", page)
+            main, helping = MUSCLES[exercise["id"]]
+            for muscles, css in ((main, "fig-muscle"), (helping, "fig-muscle fig-muscle-helping")):
+                for muscle in muscles:
+                    with self.subTest(exercise=exercise["id"], muscle=muscle):
+                        self.assertIn(LABELS[muscle], page)
+                        shapes = [part[muscle] for part in SHAPES.values() if muscle in part]
+                        self.assertTrue(
+                            any(
+                                f'class="{css}" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"' in page
+                                for cx, cy, rx, ry in shapes
+                            )
+                        )
 
     def test_every_exercise_has_a_diagram_and_steps(self):
         for exercise in EXERCISES:

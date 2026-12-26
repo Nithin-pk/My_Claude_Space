@@ -4,7 +4,7 @@
 {% macro arm(plate, ghost=false) %}
   <g class="{{ 'fig-ghost' if ghost else 'press-arm' }}">
     <g class="press-upper-arm">
-      <path class="fig-limb" d="M0 0H50"/>
+      <path class="fig-limb" d="M0 0H50"/><g transform="scale(1.15 1)">{{ muscles("upper_arm") }}</g>
       <g transform="translate(50 0)">
         <g class="press-forearm">
           <path class="fig-limb" d="M0 0V-46"/>
@@ -32,7 +32,7 @@
         <path class="equipment-line" d="M82 172V214M215 172V214"/>
         <rect class="bench-pad" x="55" y="160" width="180" height="12" rx="6"/>
         <path class="fig-leg" d="M212 149L272 153L266 207H284"/>
-        <path class="fig-torso" d="M117 146H208"/>
+        <path class="fig-torso" d="M117 146H208"/><g transform="translate(208 146) rotate(180) scale(1.5 1)">{{ muscles("torso") }}</g>
         <circle class="fig-head" cx="78" cy="143" r="15"/>
         <g transform="translate(115 145)">
           {{ arm("end", ghost=true) }}
@@ -48,7 +48,7 @@
         <path class="equipment-line" d="M120 172V214M96 214H144"/>
         <circle class="fig-head" cx="120" cy="125" r="14"/>
         <rect class="bench-pad" x="86" y="160" width="68" height="12" rx="6"/>
-        <rect class="fig-chest" x="85" y="132" width="70" height="28" rx="14"/>
+        <rect class="fig-chest" x="85" y="132" width="70" height="28" rx="14"/><g transform="translate(120 139)">{{ muscles("front_torso") }}</g>
         <g transform="translate(148 145)">
           {{ arm("side", ghost=true) }}
           {{ arm("side") }}

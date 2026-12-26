@@ -10,14 +10,14 @@
         <path class="fig-limb {{ limb }}" d="M0 0V48"/>
       </g>
     </g>
-    <path class="fig-limb fig-limb-thick {{ limb }}" d="M0 0V50"/>
+    <path class="fig-limb fig-limb-thick {{ limb }}" d="M0 0V50"/>{% if side == "front" %}<g transform="rotate(90)">{{ muscles("thigh") }}</g>{% endif %}
   </g>
 {% endmacro %}
 {% macro body(ghost=false) %}
   <g class="{{ 'fig-ghost' if ghost else 'lunge-body' }}">
     <g class="lunge-hip">
       {{ leg("rear", "fig-limb-far") }}
-      <path class="fig-torso" d="M0-3V-59"/>
+      <path class="fig-torso" d="M0-3V-59"/><g transform="rotate(-90)">{{ muscles("torso") }}</g>
       <circle class="fig-head" cy="-90" r="15"/>
       {{ leg("front") }}
       <path class="fig-limb fig-limb-support" d="M0-58L-15-32L4-12"/>
