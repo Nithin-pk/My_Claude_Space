@@ -18,6 +18,7 @@ LABELS = {
     "quads": "Quadriceps",
     "hamstrings": "Hamstrings",
     "calves": "Calves",
+    "hip_flexors": "Front of hips",
 }
 
 # Exercise id: (main muscles, helping muscles)
@@ -57,6 +58,17 @@ MUSCLES = {
     "power-snatch": (("glutes", "hamstrings", "shoulders"), ("upper_back", "quads")),
     "sit-up": (("core",), ()),
     "box-jump": (("quads", "glutes"), ("hamstrings", "calves")),
+    "march-in-place": (("hip_flexors", "quads"), ("calves", "core")),
+    "jumping-jack": (("shoulders", "calves"), ()),
+    "arm-circles": (("shoulders",), ("upper_back",)),
+    "leg-swing": (("hip_flexors", "hamstrings"), ("glutes",)),
+    "inchworm": (("hamstrings", "core"), ("shoulders", "calves")),
+    # For stretches, these are the muscles being stretched.
+    "standing-quad-stretch": (("quads",), ("hip_flexors",)),
+    "standing-forward-fold": (("hamstrings",), ("calves", "lower_back")),
+    "kneeling-hip-flexor-stretch": (("hip_flexors",), ("quads",)),
+    "childs-pose": (("lats", "lower_back"), ("glutes",)),
+    "cobra-stretch": (("core",), ("hip_flexors",)),
 }
 
 # Ellipses (cx, cy, rx, ry) drawn along a body part. x runs from the hip or shoulder
@@ -78,7 +90,7 @@ SHAPES = {
         "triceps": (24, 2.2, 11, 3.8),
     },
     "forearm": {"forearms": (15, 0, 11, 4)},
-    "thigh": {"quads": (26, -3, 16, 4.5), "hamstrings": (26, 3, 16, 4.5)},
+    "thigh": {"quads": (26, -3, 16, 4.5), "hamstrings": (26, 3, 16, 4.5), "hip_flexors": (12, -4, 11, 5)},
     "shin": {"calves": (15, 2.5, 12, 4.5)},
     "front_torso": {"chest": (0, 0, 28, 6), "upper_chest": (0, 0, 20, 7)},
 }

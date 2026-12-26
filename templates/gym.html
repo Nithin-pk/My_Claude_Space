@@ -68,6 +68,7 @@
         {% endif %}
 
         {% if exercise %}
+          {% set is_stretch = exercise.kind == "stretch" %}
           <article class="exercise-card">
             <header class="exercise-heading">
               <div>
@@ -80,7 +81,7 @@
 
             <div class="exercise-meta">
               <div><span>Equipment</span><strong>{{ exercise.equipment }}</strong></div>
-              <div><span>Works</span><strong>{{ exercise.targets }}</strong></div>
+              <div><span>{{ 'Stretches' if is_stretch else 'Works' }}</span><strong>{{ exercise.targets }}</strong></div>
             </div>
 
             {% if in_plan %}
@@ -114,9 +115,9 @@
 
               <div class="diagram-panel">
                 <p class="muscle-key">
-                  <span><i></i> <strong>Main muscles</strong> {{ muscle_names.main }}</span>
+                  <span><i></i> <strong>{{ 'Main stretch' if is_stretch else 'Main muscles' }}</strong> {{ muscle_names.main }}</span>
                   {% if muscle_names.helping %}
-                    <span><i class="muscle-key-helping"></i> <strong>Also working</strong> {{ muscle_names.helping }}</span>
+                    <span><i class="muscle-key-helping"></i> <strong>{{ 'Also stretching' if is_stretch else 'Also working' }}</strong> {{ muscle_names.helping }}</span>
                   {% endif %}
                 </p>
                 {% include "exercises/_figure.html" if diagram else "exercises/" ~ exercise.id ~ ".html" %}
@@ -127,7 +128,7 @@
               <div class="section-heading">
                 <div>
                   <p class="card-eyebrow">STEP BY STEP</p>
-                  <h3 id="steps-title">Make each rep count</h3>
+                  <h3 id="steps-title">{{ 'Ease into it' if is_stretch else 'Make each rep count' }}</h3>
                 </div>
                 <span class="step-count">{{ exercise.steps|length }} steps</span>
               </div>
@@ -157,7 +158,13 @@
                 <div><dt>Rest</dt><dd>{{ exercise.volume.rest }}</dd></div>
               </dl>
               <ul class="volume-tips">
-                <li><strong>New to this?</strong> Start with 1–2 sets, and stop each set {{ 'as soon as your form slips' if exercise.volume.reps_label else 'while you could still do 2 or 3 more good reps' }}.</li>
+                {% if is_stretch %}
+                  <li><strong>New to this?</strong> Hold for 10–15 seconds, and stretch only until you feel a gentle pull.</li>
+                {% elif exercise.kind == "warm-up" %}
+                  <li><strong>New to this?</strong> Go slowly and use smaller movements. You should feel warmer, not tired.</li>
+                {% else %}
+                  <li><strong>New to this?</strong> Start with 1–2 sets, and stop each set {{ 'as soon as your form slips' if exercise.volume.reps_label else 'while you could still do 2 or 3 more good reps' }}.</li>
+                {% endif %}
                 <li><strong>Ready for more?</strong> {{ exercise.volume.progress }}</li>
               </ul>
               <p class="volume-note">A general starting point for healthy adults. Adjust it to how you feel.</p>
@@ -185,7 +192,7 @@
                     <button class="tick" type="button" data-tick="{{ slug }}/{{ id }}" data-sets="{{ amount.split(' × ')[0] }}" aria-pressed="false" aria-label="{{ exercises_by_id[id].name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
                     <a href="{{ url_for('gym', exercise=exercises_by_id[id].name, workout=slug) }}">
                       <span class="plan-name">{{ exercises_by_id[id].name }}{% if weight %}<small>{{ weight }}</small>{% endif %}<small class="partial" data-partial hidden></small></span>
-                      <span class="plan-amount">{{ amount|replace(" × ", "\u00a0×\u00a0")|replace("–", "\u2060–\u2060") }}</span>
+                      <span class="plan-amount">{{ amount|replace(" × ", "\u00a0×\u00a0")|replace("–", "\u2060–\u2060")|replace(" sec", "\u00a0sec") }}</span>
                     </a>
                   </li>
                 {% endfor %}
@@ -206,7 +213,7 @@
                   <button class="tick" type="button" data-tick="more/{{ item.id }}" data-sets="{{ item.volume.sets }}" aria-pressed="false" aria-label="{{ item.name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
                   <a href="{{ url_for('gym', exercise=item.name) }}">
                     <span class="plan-name">{{ item.name }}<small class="partial" data-partial hidden></small></span>
-                    <span class="plan-amount">{{ item.volume.sets }}&nbsp;×&nbsp;{{ item.volume.reps|replace("–", "\u2060–\u2060") }}</span>
+                    <span class="plan-amount">{{ item.volume.sets }}&nbsp;×&nbsp;{{ item.volume.reps|replace("–", "\u2060–\u2060")|replace(" sec", "\u00a0sec") }}</span>
                   </a>
                 </li>
               {% endfor %}
