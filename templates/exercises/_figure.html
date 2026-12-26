@@ -1,0 +1,14 @@
+{# Draws any exercise that has a pose in diagrams.py. #}
+{% import "exercises/_motion.html" as motion %}
+<style>{{ diagram.css }}</style>
+<div class="motion-demo timing-{{ diagram.timing }}{{ ' lift-first' if diagram.timing == 'lift' }}" data-motion-demo>
+  <div class="motion-views motion-views-single">
+    <figure>
+      <svg viewBox="{{ diagram.view_box }}" role="img" aria-label="{{ diagram.label }}">{{ diagram.svg }}</svg>
+      <figcaption>{{ diagram.view }}</figcaption>
+    </figure>
+    {{ motion.checkpoints(diagram.checkpoints) }}
+  </div>
+  {{ motion.controls(diagram.first, diagram.second) }}
+</div>
+{{ motion.caption(diagram.ghost) }}

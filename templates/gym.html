@@ -48,12 +48,9 @@
           <button type="submit">Show guide <span aria-hidden="true">→</span></button>
         </form>
 
-        <div class="quick-picks" aria-label="Supported exercises">
-          <span>Try:</span>
-          {% for item in exercises %}
-            <a href="{{ url_for('gym', exercise=item.name) }}">{{ item.name }}</a>
-          {% endfor %}
-        </div>
+        {% if exercise %}
+          <p class="quick-picks"><a href="{{ url_for('gym') }}"><span aria-hidden="true">←</span> All exercises</a></p>
+        {% endif %}
 
         {% if error %}
           <div class="error-message" role="alert">
@@ -85,6 +82,14 @@
               <div><span>Works</span><strong>{{ exercise.targets }}</strong></div>
             </div>
 
+            {% if in_plan %}
+              <ul class="plan-tags" aria-label="In your workout plan">
+                {% for entry in in_plan %}
+                  <li><strong>{{ entry.workout }}</strong> {{ entry.amount }}{% if entry.weight %} · {{ entry.weight }}{% endif %}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
             <section class="visual-section" aria-labelledby="visual-title">
               <div class="section-heading">
                 <div>
@@ -94,7 +99,7 @@
               </div>
 
               <div class="diagram-panel">
-                {% include "exercises/" ~ exercise.id ~ ".html" %}
+                {% include "exercises/_figure.html" if diagram else "exercises/" ~ exercise.id ~ ".html" %}
               </div>
             </section>
 
@@ -128,11 +133,11 @@
               </div>
               <dl class="volume-grid">
                 <div><dt>Sets</dt><dd>{{ exercise.volume.sets }}</dd></div>
-                <div><dt>Reps</dt><dd>{{ exercise.volume.reps }}</dd></div>
+                <div><dt>{{ exercise.volume.reps_label or 'Reps' }}</dt><dd>{{ exercise.volume.reps }}</dd></div>
                 <div><dt>Rest</dt><dd>{{ exercise.volume.rest }}</dd></div>
               </dl>
               <ul class="volume-tips">
-                <li><strong>New to this?</strong> Start with 1–2 sets, and stop each set while you could still do 2 or 3 more good reps.</li>
+                <li><strong>New to this?</strong> Start with 1–2 sets, and stop each set {{ 'as soon as your form slips' if exercise.volume.reps_label else 'while you could still do 2 or 3 more good reps' }}.</li>
                 <li><strong>Ready for more?</strong> {{ exercise.volume.progress }}</li>
               </ul>
               <p class="volume-note">A general starting point for healthy adults. Adjust it to how you feel.</p>
@@ -144,15 +149,39 @@
             </aside>
           </article>
         {% else %}
-          <section class="welcome-card" aria-label="Exercise guide examples">
-            <span class="welcome-icon" aria-hidden="true">↗</span>
-            <h2>Your next rep, made clearer.</h2>
-            <p>Search a move above to see a simple movement diagram, muscles worked, and form steps.</p>
-            <div class="welcome-chips">
-              {% for item in exercises %}
-                <a href="{{ url_for('gym', exercise=item.name) }}">{{ item.name }} <span aria-hidden="true">→</span></a>
-              {% endfor %}
+          {% for workout, items in workout_plan %}
+            <section class="plan-card" aria-labelledby="workout-{{ loop.index }}">
+              <div class="plan-heading">
+                <h2 id="workout-{{ loop.index }}">{{ workout }}</h2>
+                <span class="step-count">{{ items|length }} exercises</span>
+              </div>
+              <ol class="plan-list">
+                {% for id, amount, weight in items %}
+                  <li>
+                    <a href="{{ url_for('gym', exercise=exercises_by_id[id].name) }}">
+                      <span class="plan-name">{{ exercises_by_id[id].name }}{% if weight %}<small>{{ weight }}</small>{% endif %}</span>
+                      <span class="plan-amount">{{ amount }}</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ol>
+            </section>
+          {% endfor %}
+          <section class="plan-card" aria-labelledby="more-title">
+            <div class="plan-heading">
+              <h2 id="more-title">More exercises</h2>
+              <span class="step-count">{{ more_exercises|length }} exercises</span>
             </div>
+            <ul class="plan-list">
+              {% for item in more_exercises %}
+                <li>
+                  <a href="{{ url_for('gym', exercise=item.name) }}">
+                    <span class="plan-name">{{ item.name }}</span>
+                    <span class="plan-amount">{{ item.volume.sets }} × {{ item.volume.reps }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
           </section>
         {% endif %}
       </section>

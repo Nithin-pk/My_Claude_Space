@@ -12,7 +12,7 @@
 {% macro caption(ghost_label) %}
   <div class="diagram-caption">
     <span>Illustration is a form cue, not a medical or coaching assessment.</span>
-    <span class="visual-legend"><i class="legend-ghost"></i> {{ ghost_label }}</span>
+    {% if ghost_label %}<span class="visual-legend"><i class="legend-ghost"></i> {{ ghost_label }}</span>{% endif %}
   </div>
 {% endmacro %}
 

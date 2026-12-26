@@ -49,7 +49,7 @@ input {
 .brand {
   gap: 10px;
   color: #f3f6f4;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.04em;
   text-decoration: none;
@@ -63,13 +63,13 @@ input {
   border: 1px solid rgba(164, 219, 198, 0.45);
   border-radius: 9px;
   color: #a4dbc6;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .live-label {
   gap: 8px;
   color: #a2adae;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .top-actions {
@@ -78,7 +78,7 @@ input {
 
 .gym-link {
   color: #c0d8ce;
-  font-size: 12px;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -95,7 +95,7 @@ input {
 }
 
 .weather-app {
-  width: min(100%, 580px);
+  width: min(100%, 660px);
   margin: auto;
   padding: 52px 0;
 }
@@ -108,7 +108,7 @@ input {
 .eyebrow,
 .card-eyebrow {
   color: #a4dbc6;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -135,7 +135,7 @@ h1 {
 .subtitle {
   margin: 10px 0 0;
   color: #a2adae;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -165,7 +165,7 @@ h1 {
   outline: 0;
   background: transparent;
   color: #f3f6f4;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .search-form input::placeholder {
@@ -189,7 +189,7 @@ h1 {
   background: #a4dbc6;
   color: #14231f;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   transition: background 130ms ease, transform 130ms ease;
 }
@@ -210,7 +210,7 @@ h1 {
 .error-message {
   margin: 14px 4px 0;
   color: #ffabb2;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -235,7 +235,7 @@ h1 {
 .card-eyebrow {
   margin-bottom: 8px;
   color: #7fae9d;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .weather-heading h2 {
@@ -249,7 +249,7 @@ h1 {
 .feels-like {
   margin: 0;
   color: #9ba9a9;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .condition-icon {
@@ -286,7 +286,7 @@ h1 {
 
 .condition {
   margin: 0 0 7px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
 }
 
@@ -307,17 +307,17 @@ h1 {
 }
 
 .detail-icon {
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .detail-label {
   color: #91a0a0;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .detail strong {
   grid-column: 2;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -336,7 +336,7 @@ h1 {
 
 .empty-state p {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .empty-icon {
@@ -346,7 +346,7 @@ h1 {
 
 .footer {
   color: #778589;
-  font-size: 11px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -412,7 +412,7 @@ b[data-field] {
   .search-form button {
     gap: 6px;
     padding: 0 11px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .details-grid {
@@ -424,11 +424,11 @@ b[data-field] {
   }
 
   .detail-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .detail strong {
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
