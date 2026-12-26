@@ -1,7 +1,16 @@
+import re
 import unittest
 
 import app
-from exercises import EXERCISES, EXERCISES_BY_ID, WORKOUT_PLAN, searchable_names, suggest_exercises
+from exercises import (
+    EXERCISES,
+    EXERCISES_BY_ID,
+    WORKOUT_PLAN,
+    rest_seconds,
+    searchable_names,
+    set_tracker,
+    suggest_exercises,
+)
 from muscles import LABELS, MUSCLES, SHAPES
 
 
@@ -122,6 +131,37 @@ class GymGuideTests(unittest.TestCase):
             with self.subTest(query=query):
                 page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
                 self.assertIn("<h2>Farmer’s Walk</h2>", page)
+
+    def test_every_listed_exercise_can_be_ticked_off(self):
+        page = self.client.get("/").get_data(as_text=True)
+        keys = re.findall(r'data-tick="([^"]+)"', page)
+
+        self.assertEqual(len(keys), 27)
+        self.assertEqual(len(set(keys)), 27)
+        self.assertIn('data-tick="lower-body/goblet-squat" data-sets="3"', page)
+        self.assertIn('data-tick="full-body-and-core/goblet-squat" data-sets="2"', page)
+
+    def test_guide_tracks_sets_for_the_chosen_workout(self):
+        for workout, key, sets in (
+            ("full-body-and-core", "full-body-and-core/goblet-squat", 2),
+            ("lower-body", "lower-body/goblet-squat", 3),
+            ("not-a-workout", "lower-body/goblet-squat", 3),
+        ):
+            with self.subTest(workout=workout):
+                response = self.client.get(f"/?exercise=goblet+squat&workout={workout}")
+                page = response.get_data(as_text=True)
+                self.assertIn(f'data-tracker="{key}"', page)
+                self.assertEqual(page.count("data-set="), sets)
+
+    def test_exercise_outside_the_plan_can_be_tracked(self):
+        tracker = set_tracker(EXERCISES_BY_ID["barbell-deadlift"])
+
+        self.assertEqual(tracker, {"key": "more/barbell-deadlift", "sets": 3, "rest": 120})
+
+    def test_rest_times_become_seconds(self):
+        self.assertEqual(
+            [rest_seconds(rest) for rest in ("90 sec", "60–90 sec", "2–3 min")], [90, 60, 120]
+        )
 
     def test_every_exercise_highlights_and_names_its_muscles(self):
         self.assertEqual(set(MUSCLES), set(EXERCISES_BY_ID))

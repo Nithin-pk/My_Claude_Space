@@ -10,7 +10,9 @@ from exercises import (
     exercises_outside_plan,
     find_exercise,
     plan_entries,
+    set_tracker,
     suggest_exercises,
+    workout_slug,
 )
 from muscles import draw_muscles, muscle_names
 
@@ -60,6 +62,8 @@ def gym():
         more_exercises=exercises_outside_plan(),
         diagram=DIAGRAMS.get(exercise["id"]) if exercise else None,
         in_plan=plan_entries(exercise["id"]) if exercise else [],
+        tracker=set_tracker(exercise, request.args.get("workout", "")) if exercise else None,
+        workout_slug=workout_slug,
         muscles=partial(draw_muscles, exercise["id"]) if exercise else None,
         muscle_names=muscle_names(exercise["id"]) if exercise else None,
     )
