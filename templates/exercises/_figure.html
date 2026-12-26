@@ -9,6 +9,6 @@
     </figure>
     {{ motion.checkpoints(diagram.checkpoints) }}
   </div>
-  {{ motion.controls(diagram.first, diagram.second) }}
+  {{ motion.phase_controls(diagram.phases) if diagram.phases else motion.controls(diagram.first, diagram.second) }}
 </div>
 {{ motion.caption(diagram.ghost) }}

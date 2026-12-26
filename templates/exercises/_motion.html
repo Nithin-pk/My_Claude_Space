@@ -9,6 +9,17 @@
   </div>
 {% endmacro %}
 
+{% macro phase_controls(phases) %}
+  <div class="motion-controls">
+    <p class="motion-cues">
+      {% for bold, text in phases %}
+        <span class="motion-cue phase-{{ loop.index0 }}"><strong>{{ bold }}</strong> {{ text }}</span>
+      {% endfor %}
+    </p>
+    <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause</button>
+  </div>
+{% endmacro %}
+
 {% macro caption(ghost_label) %}
   <div class="diagram-caption">
     <span>Illustration is a form cue, not a medical or coaching assessment.</span>

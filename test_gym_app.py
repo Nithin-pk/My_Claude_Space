@@ -110,7 +110,7 @@ class GymGuideTests(unittest.TestCase):
     def test_workout_plan_is_complete_and_matches_the_guides(self):
         self.assertEqual(
             [(name, len(items)) for name, items in WORKOUT_PLAN],
-            [("Upper Body", 7), ("Lower Body", 7), ("Full Body and Core", 7)],
+            [("Upper Body", 7), ("Lower Body", 7), ("Full Body and Core", 7), ("Hybrid Exercises", 10)],
         )
         for _, items in WORKOUT_PLAN:
             for exercise_id, amount, weight in items:
@@ -136,8 +136,8 @@ class GymGuideTests(unittest.TestCase):
         page = self.client.get("/").get_data(as_text=True)
         keys = re.findall(r'data-tick="([^"]+)"', page)
 
-        self.assertEqual(len(keys), 27)
-        self.assertEqual(len(set(keys)), 27)
+        self.assertEqual(len(keys), 36)
+        self.assertEqual(len(set(keys)), 36)
         self.assertIn('data-tick="lower-body/goblet-squat" data-sets="3"', page)
         self.assertIn('data-tick="full-body-and-core/goblet-squat" data-sets="2"', page)
 
@@ -154,14 +154,32 @@ class GymGuideTests(unittest.TestCase):
                 self.assertEqual(page.count("data-set="), sets)
 
     def test_exercise_outside_the_plan_can_be_tracked(self):
-        tracker = set_tracker(EXERCISES_BY_ID["barbell-deadlift"])
+        tracker = set_tracker(EXERCISES_BY_ID["push-up"])
 
-        self.assertEqual(tracker, {"key": "more/barbell-deadlift", "sets": 3, "rest": 120})
+        self.assertEqual(tracker, {"key": "more/push-up", "sets": 3, "rest": 60})
 
     def test_rest_times_become_seconds(self):
         self.assertEqual(
             [rest_seconds(rest) for rest in ("90 sec", "60–90 sec", "2–3 min")], [90, 60, 120]
         )
+
+    def test_hybrid_exercises_are_found_by_common_names(self):
+        for query, name in (
+            ("man makers", "Man Maker"),
+            ("thrusters", "Thruster"),
+            ("alt plank row", "Alternating Plank Row"),
+            ("dead lift", "Barbell Deadlift"),
+            ("clean & jerk", "Clean and Jerk"),
+            ("sit ups", "Sit-Up"),
+        ):
+            with self.subTest(query=query):
+                page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
+                self.assertIn(f"<h2>{name}</h2>", page)
+
+    def test_app_is_named_gym_form_guide(self):
+        self.assertIn(b"<title>Gym Form Guide</title>", self.client.get("/").data)
+        page = self.client.get("/?exercise=thruster").get_data(as_text=True)
+        self.assertIn("<title>Thruster — Gym Form Guide</title>", page)
 
     def test_every_exercise_highlights_and_names_its_muscles(self):
         self.assertEqual(set(MUSCLES), set(EXERCISES_BY_ID))

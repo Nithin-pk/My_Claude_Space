@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#151713">
     <meta name="description" content="Clear visual guides for gym exercises.">
-    <title>Form / Guide — Gym Exercise Guide</title>
+    <title>{{ exercise.name ~ ' — ' if exercise }}Gym Form Guide</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='gym.css') }}">
     <script src="{{ url_for('static', filename='gym.js') }}" defer></script>
     <script src="{{ url_for('static', filename='workout.js') }}" defer></script>
@@ -13,9 +13,9 @@
   <body>
     <main class="page-shell">
       <header class="topbar">
-        <a class="brand" href="{{ url_for('gym') }}" aria-label="Form Guide home">
+        <a class="brand" href="{{ url_for('gym') }}" aria-label="Gym Form Guide home">
           <span class="brand-mark" aria-hidden="true">↗</span>
-          <span>form<span class="brand-muted">/guide</span></span>
+          <span>Gym Form Guide</span>
         </a>
         <a class="weather-link" href="{{ url_for('weather_page') }}">Weather <span aria-hidden="true">↗</span></a>
       </header>
@@ -185,7 +185,7 @@
                     <button class="tick" type="button" data-tick="{{ slug }}/{{ id }}" data-sets="{{ amount.split(' × ')[0] }}" aria-pressed="false" aria-label="{{ exercises_by_id[id].name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
                     <a href="{{ url_for('gym', exercise=exercises_by_id[id].name, workout=slug) }}">
                       <span class="plan-name">{{ exercises_by_id[id].name }}{% if weight %}<small>{{ weight }}</small>{% endif %}<small class="partial" data-partial hidden></small></span>
-                      <span class="plan-amount">{{ amount|replace(" × ", "\u00a0×\u00a0") }}</span>
+                      <span class="plan-amount">{{ amount|replace(" × ", "\u00a0×\u00a0")|replace("–", "\u2060–\u2060") }}</span>
                     </a>
                   </li>
                 {% endfor %}
@@ -206,7 +206,7 @@
                   <button class="tick" type="button" data-tick="more/{{ item.id }}" data-sets="{{ item.volume.sets }}" aria-pressed="false" aria-label="{{ item.name }} done" hidden><span class="tick-mark" aria-hidden="true">✓</span></button>
                   <a href="{{ url_for('gym', exercise=item.name) }}">
                     <span class="plan-name">{{ item.name }}<small class="partial" data-partial hidden></small></span>
-                    <span class="plan-amount">{{ item.volume.sets }}&nbsp;×&nbsp;{{ item.volume.reps }}</span>
+                    <span class="plan-amount">{{ item.volume.sets }}&nbsp;×&nbsp;{{ item.volume.reps|replace("–", "\u2060–\u2060") }}</span>
                   </a>
                 </li>
               {% endfor %}

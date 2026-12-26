@@ -223,7 +223,7 @@ EXERCISES = (
         "name": "Barbell Deadlift",
         "aliases": (
             "deadlift",
-            "deadlifts",
+            "deadlifts", "dead lift", "dead lifts",
             "barbell deadlifts",
             "conventional deadlift",
         ),
@@ -968,6 +968,340 @@ EXERCISES = (
         },
         "safety": "For an easier version, bend your knees and keep the lower one on the floor. Stop if your shoulder hurts.",
     },
+    {
+        "id": "man-maker",
+        "name": "Man Maker",
+        "aliases": (
+            "man makers",
+            "manmaker",
+            "manmakers",
+        ),
+        "equipment": "Pair of dumbbells",
+        "targets": "Chest · Upper back · Shoulders · Quadriceps · Core",
+        "description": "A full-body sequence that joins a push-up, rows, a squat and a press into one rep.",
+        "steps": (
+            (
+                "Push up",
+                "Start in a high plank with your hands on the dumbbells and feet wide. Lower your chest, then push back up.",
+            ),
+            (
+                "Row each side",
+                "Pull one dumbbell to your ribs, lower it, then row the other. Keep your hips level.",
+            ),
+            (
+                "Jump in and lift",
+                "Jump your feet toward your hands. With a straight back, bring the dumbbells to your shoulders and stand up from the squat.",
+            ),
+            (
+                "Press and return",
+                "Press the dumbbells overhead, bring them down with control, then step or jump back to the plank.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "6",
+            "rest": "90 sec",
+            "progress": "When every set of 6 stays controlled, add 1–2 reps before using heavier dumbbells.",
+        },
+        "safety": "Use light dumbbells with flat sides that won’t roll. Step your feet instead of jumping to make it easier. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "push-press",
+        "name": "Push Press",
+        "aliases": (
+            "push presses",
+            "barbell push press",
+        ),
+        "equipment": "Barbell",
+        "targets": "Shoulders · Triceps · Quadriceps · Glutes",
+        "description": "An overhead press that uses a push from the legs to move the bar.",
+        "steps": (
+            (
+                "Hold the bar at your shoulders",
+                "Rest the bar across the front of your shoulders with your feet about hip-width apart. Tighten your stomach.",
+            ),
+            (
+                "Dip",
+                "Bend your knees slightly, keeping your chest up and heels down.",
+            ),
+            (
+                "Drive and press",
+                "Straighten your legs fast and use that push to press the bar overhead.",
+            ),
+            (
+                "Lower with control",
+                "Bring the bar back to your shoulders and bend your knees slightly to absorb it.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "8",
+            "rest": "90 sec",
+            "progress": "Add a small amount of weight only when every rep looks the same.",
+        },
+        "safety": "Start with an empty bar. Don’t lean back to finish the press. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "thruster",
+        "name": "Thruster",
+        "aliases": (
+            "thrusters",
+            "barbell thruster",
+            "barbell thrusters",
+        ),
+        "equipment": "Barbell",
+        "targets": "Quadriceps · Glutes · Shoulders · Triceps",
+        "description": "A front squat that flows straight into an overhead press.",
+        "steps": (
+            (
+                "Hold the bar at your shoulders",
+                "Rest the bar across the front of your shoulders with your elbows up and feet shoulder-width apart.",
+            ),
+            (
+                "Squat down",
+                "Breathe in and lower as far as you can with your heels down and chest up.",
+            ),
+            (
+                "Drive up",
+                "Push through your whole foot and stand up fast.",
+            ),
+            (
+                "Press overhead",
+                "As you reach the top, press the bar overhead and breathe out. Bring it back to your shoulders for the next rep.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "10",
+            "rest": "90 sec",
+            "progress": "Add a small amount of weight only when every rep looks the same.",
+        },
+        "safety": "Start with an empty bar or light dumbbells. End the set if your back rounds or your elbows drop. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "squat-clean",
+        "name": "Squat Clean",
+        "aliases": (
+            "squat cleans",
+            "clean",
+            "full clean",
+        ),
+        "equipment": "Barbell · Weight plates",
+        "targets": "Quadriceps · Glutes · Hamstrings · Upper back",
+        "description": "A fast lift from the floor to the shoulders, caught in a full squat.",
+        "steps": (
+            (
+                "Set up over the bar",
+                "Stand with the bar over the middle of your feet. Grip it just outside your legs, back straight and chest up.",
+            ),
+            (
+                "Pull from the floor",
+                "Push the floor away, keeping the bar close. Once it passes your knees, stand up fast.",
+            ),
+            (
+                "Catch in a squat",
+                "Pull yourself under the bar, whip your elbows forward and catch it on your shoulders in a squat.",
+            ),
+            (
+                "Stand up",
+                "Keep your elbows high and stand tall, then lower the bar with control.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "5",
+            "rest": "2 min",
+            "progress": "Add a small amount of weight only when every rep looks the same.",
+        },
+        "safety": "Learn this lift with an empty bar and a coach first. Leave clear space around you, and stop if you feel sharp pain.",
+    },
+    {
+        "id": "alternating-plank-row",
+        "name": "Alternating Plank Row",
+        "aliases": (
+            "alt plank row",
+            "alt plank rows",
+            "alternating plank rows",
+            "plank row",
+            "renegade row",
+            "renegade rows",
+        ),
+        "equipment": "Pair of dumbbells",
+        "targets": "Upper back · Lats · Core · Biceps",
+        "description": "A high plank with alternating rows that trains your back while your core stops you twisting.",
+        "steps": (
+            (
+                "Set a high plank",
+                "Hold a dumbbell in each hand under your shoulders. Place your feet wider than your hips.",
+            ),
+            (
+                "Tighten your body",
+                "Squeeze your stomach and glutes so you are straight from head to heels.",
+            ),
+            (
+                "Row one side",
+                "Breathe out and pull one dumbbell to your ribs without turning your hips.",
+            ),
+            (
+                "Switch sides",
+                "Lower it with control, then row with the other arm.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "8 each side",
+            "rest": "60–90 sec",
+            "progress": "When 8 on each side feel steady, use slightly heavier dumbbells or bring your feet closer together.",
+        },
+        "safety": "Use dumbbells with flat sides that won’t roll. Drop your knees to the floor if your hips twist. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "clean-and-jerk",
+        "name": "Clean and Jerk",
+        "aliases": (
+            "clean jerk",
+            "clean and jerks",
+            "barbell clean and jerk",
+        ),
+        "equipment": "Barbell · Weight plates",
+        "targets": "Quadriceps · Glutes · Shoulders · Upper back",
+        "description": "An Olympic lift that takes the bar from the floor to the shoulders, then overhead.",
+        "steps": (
+            (
+                "Pull from the floor",
+                "Start with the bar over the middle of your feet and your back straight. Lift it close to your legs, then stand up fast.",
+            ),
+            (
+                "Catch at your shoulders",
+                "Drop under the bar and catch it on the front of your shoulders with your elbows high.",
+            ),
+            (
+                "Stand and get set",
+                "Stand up fully, take a breath and tighten your stomach.",
+            ),
+            (
+                "Jerk overhead",
+                "Dip slightly, drive up with your legs and drop under the bar with straight arms. Stand tall before lowering it.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "5",
+            "rest": "2 min",
+            "progress": "Add a small amount of weight only when every rep looks the same.",
+        },
+        "safety": "Learn this lift with an empty bar and a coach first. Leave clear space around you, and stop if you feel sharp pain.",
+    },
+    {
+        "id": "power-snatch",
+        "name": "Power Snatch",
+        "aliases": (
+            "power snatches",
+            "snatch",
+            "barbell power snatch",
+        ),
+        "equipment": "Barbell · Weight plates",
+        "targets": "Glutes · Hamstrings · Shoulders · Upper back",
+        "description": "An Olympic lift that takes the bar from the floor to overhead in one movement.",
+        "steps": (
+            (
+                "Set up with a wide grip",
+                "Stand with the bar over the middle of your feet. Take a wide grip, with your back straight and chest up.",
+            ),
+            (
+                "Pull from the floor",
+                "Push the floor away and keep the bar close as it passes your knees.",
+            ),
+            (
+                "Extend and pull under",
+                "Stand up fast, then pull the bar up close to your body as you drop slightly.",
+            ),
+            (
+                "Catch overhead",
+                "Catch the bar with straight arms and soft knees. Stand tall, then lower it with control.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "5",
+            "rest": "2 min",
+            "progress": "Add a small amount of weight only when every rep looks the same.",
+        },
+        "safety": "Learn this lift with an empty bar and a coach first. Leave clear space around you, and stop if you feel sharp pain.",
+    },
+    {
+        "id": "sit-up",
+        "name": "Sit-Up",
+        "aliases": (
+            "sit up",
+            "sit ups",
+            "situp",
+            "situps",
+        ),
+        "equipment": "None",
+        "targets": "Core",
+        "description": "A floor exercise that works the front of your core.",
+        "steps": (
+            (
+                "Lie on your back",
+                "Bend your knees, place your feet flat and cross your arms over your chest.",
+            ),
+            (
+                "Curl up",
+                "Breathe out and lift your head and shoulders, then your back, until you are sitting up.",
+            ),
+            (
+                "Pause at the top",
+                "Sit tall for a moment without pulling on your neck.",
+            ),
+            (
+                "Lower slowly",
+                "Breathe in and roll back down with control.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "15",
+            "rest": "45–60 sec",
+            "progress": "When 15 feel easy, lower more slowly or hold a light weight on your chest.",
+        },
+        "safety": "If your lower back hurts, stop and try the dead bug or plank instead.",
+    },
+    {
+        "id": "box-jump",
+        "name": "Box Jump",
+        "aliases": (
+            "box jumps",
+        ),
+        "equipment": "Sturdy box or step",
+        "targets": "Quadriceps · Glutes · Hamstrings · Calves",
+        "description": "A jump onto a box that builds leg power.",
+        "steps": (
+            (
+                "Set up",
+                "Stand about a small step away from a sturdy, non-slip box, with your feet hip-width apart.",
+            ),
+            (
+                "Load",
+                "Bend your hips and knees and swing your arms back.",
+            ),
+            (
+                "Jump and land softly",
+                "Swing your arms forward, jump and land with your whole feet on the box and your knees bent.",
+            ),
+            (
+                "Stand, then step down",
+                "Stand tall on the box, then step down one foot at a time.",
+            ),
+        ),
+        "volume": {
+            "sets": "3",
+            "reps": "8",
+            "rest": "60–90 sec",
+            "progress": "When every landing is soft and quiet, try a slightly higher box.",
+        },
+        "safety": "Start with a low box, and stop when you get tired, because missed jumps cause injuries. Choose step-ups if you have knee or ankle pain.",
+    },
 )
 
 # The workouts, in order: (exercise id, sets × reps, weight note).
@@ -1006,6 +1340,21 @@ WORKOUT_PLAN = (
             ("hammer-curl", "2 × 12", ""),
             ("farmers-walk", "3 × 30 sec", ""),
             ("side-plank", "2 × 20 sec each side", "Bodyweight"),
+        ),
+    ),
+    (
+        "Hybrid Exercises",
+        (
+            ("man-maker", "3 × 6", ""),
+            ("push-press", "3 × 8", ""),
+            ("thruster", "3 × 10", ""),
+            ("squat-clean", "3 × 5", ""),
+            ("alternating-plank-row", "3 × 8 each side", ""),
+            ("clean-and-jerk", "3 × 5", ""),
+            ("barbell-deadlift", "3 × 5–8", ""),
+            ("power-snatch", "3 × 5", ""),
+            ("sit-up", "3 × 15", "Bodyweight"),
+            ("box-jump", "3 × 8", "Bodyweight"),
         ),
     ),
 )

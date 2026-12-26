@@ -15,6 +15,7 @@ from muscles import draw_muscles
 
 TORSO, THIGH, SHIN, UPPER_ARM, FOREARM, NECK = 62, 50, 48, 42, 40, 28
 SAMPLES = 10
+FLOW_SAMPLES = 48
 # Percent of each rep at which the movement reaches the end, leaves it, and is back.
 TIMINGS = {"lower": (48, 54, 92), "lift": (36, 44, 92), "hold": (22, 80, 96)}
 
@@ -25,6 +26,7 @@ SIDE_WEIGHT = (
     '<rect class="fig-weight" x="-22" y="-10" width="11" height="20" rx="3"/>'
     '<rect class="fig-weight" x="11" y="-10" width="11" height="20" rx="3"/>'
 )
+BARBELL = '<circle class="fig-plate" r="22"/><circle class="fig-weight" r="5"/>'
 HANDLE = '<circle class="fig-weight" r="6"/>'
 
 Point = tuple[float, float]
@@ -344,6 +346,171 @@ def farmers_walk(u: float) -> list[Part]:
     ]
 
 
+# --- Movements with several stages ---------------------------------------------------
+
+
+def stage(hip: Point, lean: float, hand: Point, foot: Point = (140, 203), toe: float = 0, **far: Any) -> dict[str, Any]:
+    """One key moment. hand is measured from the shoulder; far limbs copy the near ones."""
+    shoulder = shoulder_of(hip, lean)
+    near_hand = shoulder[0] + hand[0], shoulder[1] + hand[1]
+    return {
+        "hip": hip,
+        "lean": lean,
+        "hand": near_hand,
+        "foot": foot,
+        "toe": toe,
+        "far_hand": near_hand,
+        "far_foot": foot,
+        **far,
+    }
+
+
+def flow(moments: list[tuple[float, dict[str, Any]]], weight: str = "", far_limbs: bool = False) -> Callable[[float], list[Part]]:
+    """Move smoothly through (time, stage) pairs. Time runs from 0 to 1 and ends where it began."""
+
+    def pose(t: float) -> list[Part]:
+        index = max(i for i, (start, _) in enumerate(moments[:-1]) if start <= t)
+        (start, before), (end, after) = moments[index], moments[index + 1]
+        u = (t - start) / (end - start)
+        u = u * u * (3 - 2 * u)
+        now = {
+            key: mix_point(before[key], after[key], u) if isinstance(before[key], tuple) else mix(before[key], after[key], u)
+            for key in before
+        }
+        hip, shoulder = now["hip"], shoulder_of(now["hip"], now["lean"])
+        far = []
+        if far_limbs:
+            far = [*leg(hip, now["far_foot"], FAR, toe=now["toe"]), *arm(shoulder, now["far_hand"], FAR, weight=weight)]
+        return [
+            *far,
+            *leg(hip, now["foot"], NEAR, toe=now["toe"]),
+            *trunk(hip, shoulder),
+            *arm(shoulder, now["hand"], weight=weight),
+        ]
+
+    return pose
+
+
+RACK, OVERHEAD, HANG = (13, -5), (1, -81), (11, 81)
+FLOOR_PULL = stage((101, 134), 62, (-4, 81))
+KNEE_PULL = stage((114, 114), 58, (-13, 80))
+HIP_PULL = stage((143, 98), -3, (13, 62), (140, 196), 25)
+STAND_HANG = stage((140, 105.3), 2, HANG)
+STAND_RACK = stage((140, 105.3), -2, RACK)
+DIP_RACK = stage((134, 119), 0, RACK)
+SQUAT_RACK = stage((113, 152), 18, RACK)
+DRIVE_RACK = stage((142, 98), -2, RACK, (140, 196), 25)
+STAND_OVERHEAD = stage((140, 105.3), 0, OVERHEAD)
+DIP_OVERHEAD = stage((129, 122), 7, (0, -81))
+
+push_press = flow(
+    [(0, STAND_RACK), (0.12, STAND_RACK), (0.3, DIP_RACK), (0.4, DRIVE_RACK), (0.54, STAND_OVERHEAD),
+     (0.7, STAND_OVERHEAD), (0.9, STAND_RACK), (1, STAND_RACK)],
+    BARBELL,
+)
+thruster = flow(
+    [(0, STAND_RACK), (0.06, STAND_RACK), (0.34, SQUAT_RACK), (0.4, SQUAT_RACK), (0.58, STAND_RACK),
+     (0.7, STAND_OVERHEAD), (0.8, STAND_OVERHEAD), (0.95, STAND_RACK), (1, STAND_RACK)],
+    BARBELL,
+)
+squat_clean = flow(
+    [(0, FLOOR_PULL), (0.06, FLOOR_PULL), (0.2, KNEE_PULL), (0.3, HIP_PULL), (0.42, SQUAT_RACK), (0.48, SQUAT_RACK),
+     (0.64, STAND_RACK), (0.72, STAND_RACK), (0.82, STAND_HANG), (0.9, KNEE_PULL), (1, FLOOR_PULL)],
+    BARBELL,
+)
+clean_and_jerk = flow(
+    [(0, FLOOR_PULL), (0.05, FLOOR_PULL), (0.15, KNEE_PULL), (0.22, HIP_PULL), (0.31, SQUAT_RACK), (0.34, SQUAT_RACK),
+     (0.45, STAND_RACK), (0.5, STAND_RACK), (0.56, DIP_RACK), (0.6, DRIVE_RACK), (0.67, DIP_OVERHEAD),
+     (0.74, STAND_OVERHEAD), (0.8, STAND_OVERHEAD), (0.87, STAND_RACK), (0.92, STAND_HANG), (0.96, KNEE_PULL), (1, FLOOR_PULL)],
+    BARBELL,
+)
+power_snatch = flow(
+    [(0, FLOOR_PULL), (0.07, FLOOR_PULL), (0.23, KNEE_PULL), (0.34, HIP_PULL),
+     (0.4, stage((139, 102), 0, (24, -8), (140, 199), 14)), (0.47, DIP_OVERHEAD), (0.52, DIP_OVERHEAD),
+     (0.62, STAND_OVERHEAD), (0.72, STAND_OVERHEAD), (0.84, STAND_HANG), (0.92, KNEE_PULL), (1, FLOOR_PULL)],
+    BARBELL,
+)
+
+ON_BOX, BESIDE_BOX = (205, 153), (110, 203)
+box_jump = flow(
+    [
+        (0, stage((110, 105.3), 2, (4, 81), BESIDE_BOX)),
+        (0.16, stage((90, 141), 42, (-52, 55), BESIDE_BOX)),
+        (0.2, stage((90, 141), 42, (-52, 55), BESIDE_BOX)),
+        (0.28, stage((120, 98), 8, (72, -30), (113, 194), 35)),
+        (0.36, stage((165, 78), 22, (68, -8), (176, 128), 5)),
+        (0.44, stage((188, 104), 36, (60, 30), ON_BOX)),
+        (0.48, stage((188, 104), 36, (60, 30), ON_BOX)),
+        (0.6, stage((205, 55.3), 1, (4, 81), ON_BOX)),
+        (0.68, stage((205, 55.3), 1, (4, 81), ON_BOX)),
+        (0.74, stage((182, 76), 12, (10, 78), (150, 140), 0, far_foot=ON_BOX)),
+        (0.82, stage((148, 113), 14, (10, 78), (118, 203), 0, far_foot=ON_BOX)),
+        (0.88, stage((130, 109), 8, (8, 79), (116, 203), 0, far_foot=(150, 160))),
+        (0.94, stage((110, 105.6), 2, (4, 81), BESIDE_BOX)),
+        (1, stage((110, 105.3), 2, (4, 81), BESIDE_BOX)),
+    ],
+    far_limbs=True,
+)
+
+# On the floor, the ankles are at (46, 188) and the dumbbells rest at y=203.
+PLANK_FEET, PLANK_LEAN = (46, 188), 61.5
+PLANK_HIP = (135.7, 151.5)
+FLOOR_HANDS = (192, 203)
+
+
+def on_floor(hip: Point, lean: float, foot: Point, toe: float, hand: Point = FLOOR_HANDS, far_hand: Point = FLOOR_HANDS) -> dict[str, Any]:
+    return {**stage(hip, lean, (0, 0), foot, toe), "hand": hand, "far_hand": far_hand}
+
+
+PLANK = on_floor(PLANK_HIP, PLANK_LEAN, PLANK_FEET, 62)
+ROW_NEAR = on_floor(PLANK_HIP, PLANK_LEAN, PLANK_FEET, 62, hand=(158, 160))
+ROW_FAR = on_floor(PLANK_HIP, PLANK_LEAN, PLANK_FEET, 62, far_hand=(158, 160))
+plank_row = flow(
+    [(0, PLANK), (0.08, PLANK), (0.24, ROW_NEAR), (0.3, ROW_NEAR), (0.46, PLANK), (0.56, PLANK),
+     (0.72, ROW_FAR), (0.78, ROW_FAR), (0.94, PLANK), (1, PLANK)],
+    SIDE_WEIGHT,
+    far_limbs=True,
+)
+
+FEET_IN = (160, 203)
+CROUCH = on_floor((122, 146), 58, FEET_IN, 0)
+MAKER_RACK = stage((160, 105.3), -1, RACK, FEET_IN)
+man_maker = flow(
+    [
+        (0, PLANK),
+        (0.03, PLANK),
+        (0.1, on_floor((143, 185), 82, PLANK_FEET, 70)),
+        (0.17, PLANK),
+        (0.24, ROW_NEAR),
+        (0.3, PLANK),
+        (0.37, ROW_FAR),
+        (0.43, PLANK),
+        (0.5, CROUCH),
+        (0.53, CROUCH),
+        (0.62, stage((133, 152), 18, RACK, FEET_IN)),
+        (0.7, MAKER_RACK),
+        (0.76, stage((160, 105.3), 0, OVERHEAD, FEET_IN)),
+        (0.82, stage((160, 105.3), 0, OVERHEAD, FEET_IN)),
+        (0.88, MAKER_RACK),
+        (0.95, CROUCH),
+        (1, PLANK),
+    ],
+    SIDE_WEIGHT,
+    far_limbs=True,
+)
+
+
+def sit_up(u: float) -> list[Part]:
+    hip = (150, 200)
+    lean = mix(-90, 8, u)
+    shoulder = shoulder_of(hip, lean)
+    return [
+        *trunk(hip, shoulder),
+        *leg(hip, (206, 203)),
+        *swung_arm(shoulder, 32 - lean, 150 - lean, "fig-limb fig-limb-support"),
+    ]
+
+
 # --- Turning poses into SVG ----------------------------------------------------------
 
 
@@ -354,8 +521,8 @@ def transform(part: Part) -> str:
 
 def animate(pose: Callable[[float], list[Part]], timing: str) -> tuple[str, str]:
     """Return the figure's SVG and the CSS that moves it."""
-    cycle = timing == "cycle"
-    count = SAMPLES * 2 if cycle else SAMPLES
+    cycle = timing in ("cycle", "flow")
+    count = {"cycle": SAMPLES * 2, "flow": FLOW_SAMPLES}.get(timing, SAMPLES)
     steps = [i / count for i in range(count + 1)]
     frames = [pose(t if cycle else t * t * (3 - 2 * t)) for t in steps]
 
@@ -376,7 +543,7 @@ def animate(pose: Callable[[float], list[Part]], timing: str) -> tuple[str, str]
         rows = []
         for t, move in zip(steps, moves):
             if cycle:
-                at = f"{100 * t:g}%"
+                at = f"{100 * t:.4g}%"
             else:
                 arrive, leave, back = TIMINGS[timing]
                 at = f"{arrive * t:.4g}%, {back - (back - leave) * t:.4g}%" + (", 100%" if t == 0 else "")
@@ -388,6 +555,21 @@ def animate(pose: Callable[[float], list[Part]], timing: str) -> tuple[str, str]
         shapes = "".join(f'<g style="transform: {transform(p)}">{p["svg"]}</g>' for p in frames[-1])
         ghost = f'<g class="fig-ghost">{shapes}</g>'
     return ghost + "".join(svg), "\n".join(css)
+
+
+def flow_diagram(pose, seconds, view_box, scenery, label, checkpoints, phases, view="Side view") -> dict[str, Any]:
+    """Like diagram, but with a named cue for each stage: (percent when it starts, bold text, text)."""
+    details = diagram(pose, "flow", view_box, scenery, label, checkpoints, None, None, "", view)
+    css = [f".timing-flow {{ --rep-time: {seconds}s; }}"]
+    for index, (start, *_) in enumerate(phases):
+        end = phases[index + 1][0] if index + 1 < len(phases) else 100
+        before = "0% { opacity: 0.4; } " if start else ""
+        after = f"{end}%, 100% {{ opacity: 0.4; }}" if end < 100 else "100% { opacity: 1; }"
+        css.append(f".phase-{index} {{ animation: phase-{index} var(--rep-time) step-end infinite; }}")
+        css.append(f"@keyframes phase-{index} {{ {before}{start}% {{ opacity: 1; }} {after} }}")
+    details["css"] += Markup("\n" + "\n".join(css))
+    details["phases"] = [(bold, text) for _, bold, text in phases]
+    return details
 
 
 def diagram(pose, timing, view_box, scenery, label, checkpoints, first, second, ghost="", view="Side view") -> dict[str, Any]:
@@ -525,6 +707,61 @@ DIAGRAMS = {
         "View of a person lifting into a side plank on one forearm and holding a straight line from head to feet",
         ("Elbow directly under your shoulder", "Hips stay lifted", "Head in line with your body"),
         ("Lift", "Raise your hips"), ("Hold", "Keep breathing"), "Hold position", "View from the front",
+    ),
+    "man-maker": flow_diagram(
+        man_maker, 11, "15 -62 235 286", floor(25, 240),
+        "Side view of a person doing a push-up on dumbbells, rowing each one, jumping the feet in, then lifting the dumbbells to the shoulders and overhead",
+        ("Hips stay level during the rows", "Back stays straight as you lift", "Slow down when your form slips"),
+        ((0, "1", "Push-up"), (17, "2", "Row each side"), (43, "3", "Jump feet in"), (53, "4", "Squat and stand"), (70, "5", "Press overhead"), (82, "6", "Back to the floor")),
+    ),
+    "push-press": flow_diagram(
+        push_press, 5, "35 -64 215 288", floor(65, 220),
+        "Side view of a person dipping slightly at the knees, then driving a barbell from the shoulders to overhead",
+        ("Torso stays upright in the dip", "Legs start the press, arms finish it", "Bar finishes over the middle of your feet"),
+        ((0, "Dip", "Bend knees slightly"), (30, "Drive", "Push up fast"), (54, "Hold", "Arms straight"), (70, "Lower", "Back to shoulders")),
+    ),
+    "thruster": flow_diagram(
+        thruster, 5.5, "35 -64 215 288", floor(65, 220),
+        "Side view of a person squatting with a barbell at the shoulders, then standing and pressing it overhead in one movement",
+        ("Elbows stay up in the squat", "Heels stay on the floor", "Use the drive from your legs to press"),
+        ((0, "Squat", "Bar at shoulders"), (40, "Drive", "Stand up fast"), (58, "Press", "Straight overhead"), (80, "Lower", "Back to shoulders")),
+    ),
+    "squat-clean": flow_diagram(
+        squat_clean, 7, "35 -14 215 238", floor(65, 220),
+        "Side view of a person lifting a barbell from the floor, catching it at the shoulders in a squat, then standing up",
+        ("Back stays straight off the floor", "Bar stays close to your body", "Elbows whip forward to catch the bar"),
+        ((0, "Pull", "Floor to hips"), (30, "Catch", "Drop into a squat"), (48, "Stand", "Elbows up"), (72, "Lower", "Back to the floor")),
+    ),
+    "alternating-plank-row": flow_diagram(
+        plank_row, 6, "15 90 245 134", floor(25, 250),
+        "Side view of a person in a high plank on two dumbbells, rowing one dumbbell and then the other",
+        ("Hips stay level, no twisting", "Feet wide for balance", "Elbow travels back, close to your body"),
+        ((0, "Row", "First arm"), (46, "Row", "Other arm")),
+    ),
+    "clean-and-jerk": flow_diagram(
+        clean_and_jerk, 9, "35 -64 215 288", floor(65, 220),
+        "Side view of a person lifting a barbell from the floor to the shoulders, then driving it overhead",
+        ("Bar stays close to your body", "Stand fully before the jerk", "Finish with arms straight and body steady"),
+        ((0, "Pull", "Floor to hips"), (22, "Catch", "Bar at shoulders"), (34, "Stand", "Get set"), (50, "Jerk", "Dip and drive overhead"), (80, "Lower", "Back to the floor")),
+    ),
+    "power-snatch": flow_diagram(
+        power_snatch, 7, "35 -64 215 288", floor(65, 220),
+        "Side view of a person lifting a barbell from the floor to overhead in one movement, catching it with slightly bent knees",
+        ("Back stays straight off the floor", "Bar stays close to your body", "Catch with arms straight, knees soft"),
+        ((0, "Pull", "Floor to hips"), (34, "Catch", "Straight overhead"), (52, "Stand", "Hold it steady"), (72, "Lower", "Back to the floor")),
+    ),
+    "sit-up": diagram(
+        sit_up, "lift", "25 82 220 142", floor(35, 235),
+        "Side view of a person lying with bent knees and arms crossed on the chest, curling up to sitting and lowering back down",
+        ("Feet stay on the floor", "Chin stays off your chest", "Lower slowly, don’t drop"),
+        ("Breathe out", "Curl up"), ("Breathe in", "Lower slowly"), "Top position",
+    ),
+    "box-jump": flow_diagram(
+        box_jump, 6, "45 -58 225 282",
+        floor(55, 260) + '<rect class="fig-box" x="176" y="166" width="72" height="47" rx="4"/>',
+        "Side view of a person jumping from the floor onto a box, standing tall, then stepping back down",
+        ("Land softly with knees bent", "Whole foot lands on the box", "Step down, don’t jump down"),
+        ((0, "Load", "Swing arms back"), (20, "Jump", "Land softly"), (48, "Stand", "Tall on the box"), (68, "Step down", "One foot at a time")),
     ),
 }
 
