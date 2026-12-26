@@ -511,6 +511,135 @@ def sit_up(u: float) -> list[Part]:
     ]
 
 
+# --- Warm-up and cool-down -------------------------------------------------------------
+
+
+def march(u: float) -> list[Part]:
+    hip = (140, 105.3)
+    shoulder = shoulder_of(hip, 2)
+    turn = math.sin(2 * math.pi * u)
+
+    def side(lift: float, reach: float, css: str) -> tuple[list[Part], list[Part]]:
+        knee = swing(hip, THIGH, 88 * lift)
+        return (
+            leg_through(hip, knee, swing(knee, SHIN, -8 * lift), css, 8 * lift),
+            swung_arm(shoulder, reach, reach + 80, css),
+        )
+
+    near_leg, near_arm = side(max(turn, 0) ** 2, -32 * turn, NEAR)
+    far_leg, far_arm = side(max(-turn, 0) ** 2, 32 * turn, FAR)
+    return [*far_arm, *far_leg, *trunk(hip, shoulder), *near_leg, *near_arm]
+
+
+def jumping_jack(t: float) -> list[Part]:
+    u = (1 - math.cos(2 * math.pi * t)) / 2
+    spread, raised = mix(3, 21, u), mix(10, 166, u)
+    hop = 9 * abs(math.sin(2 * math.pi * t))
+    y = 96 * (1 - math.cos(math.radians(spread))) - hop
+    parts = []
+    for side in (-1, 1):
+        hip = (150 + 13 * side, 112 + y)
+        knee = swing(hip, 48, side * spread)
+        parts += [bone(BODY, knee, swing(knee, 48, side * spread), "shin"), bone(BODY, hip, knee)]
+    parts += [
+        place('<rect class="fig-chest" x="124" y="42" width="52" height="74" rx="17"/>', (0, y)),
+        place('<circle class="fig-head" cx="150" cy="22" r="15"/>', (0, y)),
+    ]
+    for side in (-1, 1):
+        parts += swung_arm((150 + 25 * side, 56 + y), side * raised, side * (raised + 5))
+    return parts
+
+
+def arm_circles(t: float) -> list[Part]:
+    """One full circle up the front and over, then the same circle in reverse."""
+    hip = (140, 105.3)
+    shoulder = shoulder_of(hip, 0)
+    angle = 180 * (1 - math.cos(2 * math.pi * t))
+    return [*leg(hip, (140, 203)), *trunk(hip, shoulder), *swung_arm(shoulder, angle, angle + 4)]
+
+
+def leg_swing(u: float) -> list[Part]:
+    hip = (140, 105.3)
+    shoulder = shoulder_of(hip, 0)
+    angle = 8 + 36 * math.sin(2 * math.pi * u)
+    knee = swing(hip, THIGH, angle)
+    return [
+        *arm(shoulder, (184, 108), FAR),
+        *leg(hip, (140, 203), FAR),
+        *trunk(hip, shoulder),
+        *leg_through(hip, knee, swing(knee, SHIN, angle - 9), NEAR, 9 - angle),
+        *arm(shoulder, (146, 100), "fig-limb fig-limb-support"),
+    ]
+
+
+WORM_FEET = (60, 203)
+WORM_STAND = stage((60, 105.3), 2, (6, 81), WORM_FEET)
+WORM_FOLD = on_floor((52, 107), 124, WORM_FEET, 0, hand=(118, 206), far_hand=(112, 206))
+WORM_OUT = on_floor((106, 117), 104, (54, 197), 28, hand=(184, 206), far_hand=(158, 206))
+WORM_BACK = on_floor((106, 117), 104, (54, 197), 28, hand=(158, 206), far_hand=(184, 206))
+WORM_PLANK = on_floor((136, 155), 63, PLANK_FEET, 62, hand=(192, 206), far_hand=(192, 206))
+inchworm = flow(
+    [(0, WORM_STAND), (0.06, WORM_STAND), (0.2, WORM_FOLD), (0.32, WORM_OUT), (0.44, WORM_PLANK), (0.56, WORM_PLANK),
+     (0.68, WORM_BACK), (0.8, WORM_FOLD), (0.95, WORM_STAND), (1, WORM_STAND)],
+    far_limbs=True,
+)
+
+
+def quad_stretch(u: float) -> list[Part]:
+    hip = (140, 105.3)
+    shoulder = shoulder_of(hip, 1)
+    knee = swing(hip, THIGH, mix(1, -5, u))
+    ankle = swing(knee, SHIN, mix(0, -158, u))
+    return [
+        *arm(shoulder, (199, 66), FAR),
+        *leg(hip, (140, 203), FAR),
+        *trunk(hip, shoulder),
+        *leg_through(hip, knee, ankle, NEAR, mix(0, 215, u)),
+        *arm(shoulder, mix_point((146, 122), (ankle[0] - 3, ankle[1] - 4), u)),
+    ]
+
+
+def forward_fold(u: float) -> list[Part]:
+    hip = mix_point((140, 105.3), (128, 107), u)
+    shoulder = shoulder_of(hip, mix(2, 120, u))
+    hand = mix_point((148, 124), (171, 204), u)
+    return [*leg(hip, (140, 203), NEAR), *trunk(hip, shoulder), *arm(shoulder, hand, "fig-limb fig-limb-support")]
+
+
+def hip_flexor_stretch(u: float) -> list[Part]:
+    back_knee = (95, 207)
+    hip = swing(back_knee, THIGH, 180 - mix(4, 40, u))
+    shoulder = shoulder_of(hip, 0)
+    front_knee, foot = bend(hip, (172, 203), THIGH, SHIN, 1)
+    return [
+        *leg_through(hip, front_knee, foot, FAR, 0),
+        *trunk(hip, shoulder),
+        *leg_through(hip, back_knee, (47, 206), NEAR, 180),
+        *arm(shoulder, (front_knee[0] - 5, front_knee[1] - 8), "fig-limb fig-limb-support"),
+    ]
+
+
+def childs_pose(u: float) -> list[Part]:
+    knee = (150, 207)
+    hip = swing(knee, THIGH, mix(180, 246, u))
+    shoulder = shoulder_of(hip, mix(88, 98, u))
+    return [
+        *leg_through(hip, knee, (102, 206), NEAR, 180),
+        *trunk(hip, shoulder),
+        *arm(shoulder, (243, 207), "fig-limb fig-limb-support"),
+    ]
+
+
+def cobra(u: float) -> list[Part]:
+    hip = (120, 203)
+    shoulder = shoulder_of(hip, mix(86, 44, u))
+    return [
+        *leg(hip, (22, 206), NEAR, toe=180),
+        *trunk(hip, shoulder),
+        *arm(shoulder, (178, 206), "fig-limb fig-limb-support"),
+    ]
+
+
 # --- Turning poses into SVG ----------------------------------------------------------
 
 
@@ -762,6 +891,66 @@ DIAGRAMS = {
         "Side view of a person jumping from the floor onto a box, standing tall, then stepping back down",
         ("Land softly with knees bent", "Whole foot lands on the box", "Step down, don’t jump down"),
         ((0, "Load", "Swing arms back"), (20, "Jump", "Land softly"), (48, "Stand", "Tall on the box"), (68, "Step down", "One foot at a time")),
+    ),
+    "march-in-place": diagram(
+        march, "cycle", "35 -10 210 234", floor(70, 215),
+        "Side view of a person marching on the spot, lifting one knee at a time and swinging the arms",
+        ("Stand tall, don’t lean back", "Lift each knee toward hip height", "Land softly on each foot"),
+        ("Breathe", "Slow and steady"), ("Swing", "Opposite arm and leg"),
+    ),
+    "jumping-jack": flow_diagram(
+        jumping_jack, 2.4, "35 -48 230 272", floor(70, 230),
+        "Front view of a person jumping the feet apart while raising the arms overhead, then jumping back in",
+        ("Land softly with soft knees", "Arms go all the way up", "Keep a steady rhythm"),
+        ((0, "Out", "Feet wide, arms up"), (50, "In", "Feet together, arms down")), "Front view",
+    ),
+    "arm-circles": flow_diagram(
+        arm_circles, 6, "35 -48 210 272", floor(70, 215),
+        "Side view of a standing person making a full circle with a straight arm, then reversing it",
+        ("Stand tall and stay still", "Shoulders stay relaxed", "Start small, then go bigger"),
+        ((0, "Backward", "Up in front, down behind"), (50, "Forward", "Now reverse it")),
+    ),
+    "leg-swing": diagram(
+        leg_swing, "cycle", "35 -10 220 234", floor(60, 235) + frame("M168 116H232M212 116V214"),
+        "Side view of a person holding a rail and swinging one straight leg forward and back",
+        ("Body stays upright and still", "Swing from the hip", "Keep it smooth, don’t kick"),
+        ("Swing", "Forward and back"), ("Hold on", "Use a wall or rail"),
+    ),
+    "inchworm": flow_diagram(
+        inchworm, 8, "10 -12 260 236", floor(20, 255),
+        "Side view of a person folding forward, walking the hands out to a high plank, then walking them back and standing up",
+        ("Bend your knees if you need to", "Take small steps with your hands", "Hips don’t sag in the plank"),
+        ((0, "Fold", "Hands to the floor"), (20, "Walk out", "To a high plank"), (56, "Walk back", "Hands to your feet"), (80, "Stand", "Roll up slowly")),
+    ),
+    "standing-quad-stretch": diagram(
+        quad_stretch, "hold", "35 -10 210 234", floor(70, 215) + frame("M207 214V20"),
+        "Side view of a person with one hand on a wall, holding one foot up behind them to stretch the front of the thigh",
+        ("Knees stay close together", "Knee points at the floor", "Stand tall, don’t arch your back"),
+        ("Ease in", "Lift your foot"), ("Hold", "Breathe slowly"), "Hold position",
+    ),
+    "standing-forward-fold": diagram(
+        forward_fold, "hold", "35 -10 210 234", floor(70, 225),
+        "Side view of a person bending forward at the hips and letting the hands hang toward the floor",
+        ("Knees stay slightly bent", "Bend from your hips", "Let your head and neck relax"),
+        ("Breathe out", "Fold forward"), ("Hold", "Breathe slowly"), "Hold position",
+    ),
+    "kneeling-hip-flexor-stretch": diagram(
+        hip_flexor_stretch, "hold", "10 45 220 179", floor(25, 215),
+        "Side view of a person kneeling on one knee and shifting the hips forward to stretch the front of the hip",
+        ("Chest stays tall", "Squeeze the glute of your back leg", "Front heel stays down"),
+        ("Ease in", "Shift hips forward"), ("Hold", "Breathe slowly"), "Hold position",
+    ),
+    "childs-pose": diagram(
+        childs_pose, "hold", "60 110 215 114", floor(75, 262),
+        "Side view of a person moving from hands and knees to sitting back on the heels with the arms stretched forward",
+        ("Hips sink toward your heels", "Arms reach long in front", "Forehead rests toward the floor"),
+        ("Breathe out", "Sit back"), ("Hold", "Breathe slowly"), "Hold position",
+    ),
+    "cobra-stretch": diagram(
+        cobra, "hold", "-10 100 250 124", floor(0, 230),
+        "Side view of a person lying face down and gently pushing the chest up to stretch the front of the body",
+        ("Hips stay on the floor", "Shoulders stay away from your ears", "Only rise as far as feels easy"),
+        ("Breathe in", "Lift your chest"), ("Hold", "Breathe slowly"), "Hold position",
     ),
 }
 

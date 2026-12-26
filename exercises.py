@@ -3,6 +3,7 @@ from difflib import SequenceMatcher
 from typing import Any
 
 # Each exercise needs a diagram: a pose in diagrams.py or templates/exercises/<id>.html.
+# An optional "kind" of "warm-up" or "stretch" changes the wording on its page.
 EXERCISES = (
     {
         "id": "dumbbell-bench-press",
@@ -1302,10 +1303,408 @@ EXERCISES = (
         },
         "safety": "Start with a low box, and stop when you get tired, because missed jumps cause injuries. Choose step-ups if you have knee or ankle pain.",
     },
+    {
+        "id": "march-in-place",
+        "name": "March in Place",
+        "kind": "warm-up",
+        "aliases": (
+            "marching",
+            "marching in place",
+            "march on the spot",
+            "high knees",
+            "high knee march",
+        ),
+        "equipment": "None",
+        "targets": "Front of hips · Quadriceps · Calves · Core",
+        "description": "An easy way to raise your heart rate and wake up your hips and legs.",
+        "steps": (
+            (
+                "Stand tall",
+                "Place your feet hip-width apart and relax your shoulders.",
+            ),
+            (
+                "Lift one knee",
+                "Raise one knee toward hip height as the opposite arm swings forward.",
+            ),
+            (
+                "Switch sides",
+                "Lower that foot softly and lift the other knee.",
+            ),
+            (
+                "Build up slowly",
+                "Start gently, then march a little faster as you warm up.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Time",
+            "sets": "1",
+            "reps": "60 sec",
+            "rest": "15 sec",
+            "progress": "March faster or turn it into a light jog on the spot.",
+        },
+        "safety": "Hold a wall or chair if you feel unsteady. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "jumping-jack",
+        "name": "Jumping Jack",
+        "kind": "warm-up",
+        "aliases": (
+            "jumping jacks",
+            "star jump",
+            "star jumps",
+        ),
+        "equipment": "None",
+        "targets": "Shoulders · Calves",
+        "description": "A quick full-body move that gets your heart rate up.",
+        "steps": (
+            (
+                "Start together",
+                "Stand with your feet together and your arms by your sides.",
+            ),
+            (
+                "Jump out",
+                "Jump your feet apart and swing your arms up overhead.",
+            ),
+            (
+                "Jump in",
+                "Jump your feet back together as your arms come down.",
+            ),
+            (
+                "Find a rhythm",
+                "Keep your knees soft and breathe steadily.",
+            ),
+        ),
+        "volume": {
+            "sets": "1",
+            "reps": "20",
+            "rest": "15 sec",
+            "progress": "Do 30 reps, or go a little faster.",
+        },
+        "safety": "For a no-jump version, step one foot out at a time. Choose that if your knees or ankles hurt.",
+    },
+    {
+        "id": "arm-circles",
+        "name": "Arm Circles",
+        "kind": "warm-up",
+        "aliases": (
+            "arm circle",
+            "shoulder circles",
+        ),
+        "equipment": "None",
+        "targets": "Shoulders · Upper back",
+        "description": "A simple move that loosens your shoulders before you press or pull.",
+        "steps": (
+            (
+                "Stand tall",
+                "Place your feet hip-width apart with your arms by your sides.",
+            ),
+            (
+                "Circle backward",
+                "Swing your arms up in front, past your ears and down behind you.",
+            ),
+            (
+                "Circle forward",
+                "After 10 circles, reverse the direction.",
+            ),
+            (
+                "Go bigger",
+                "Start with small circles and make them larger as your shoulders loosen.",
+            ),
+        ),
+        "volume": {
+            "sets": "1",
+            "reps": "10 each way",
+            "rest": "15 sec",
+            "progress": "Make the circles larger and slower.",
+        },
+        "safety": "Keep the circles small if your shoulders pinch or click painfully.",
+    },
+    {
+        "id": "leg-swing",
+        "name": "Leg Swing",
+        "kind": "warm-up",
+        "aliases": (
+            "leg swings",
+            "front leg swing",
+        ),
+        "equipment": "Wall or rail",
+        "targets": "Front of hips · Hamstrings · Glutes",
+        "description": "A smooth swing that loosens your hips and hamstrings before leg exercises.",
+        "steps": (
+            (
+                "Hold on",
+                "Stand side-on to a wall or rail and rest one hand on it.",
+            ),
+            (
+                "Swing forward",
+                "Swing the outside leg forward, keeping it almost straight.",
+            ),
+            (
+                "Swing back",
+                "Let it swing behind you without arching your back.",
+            ),
+            (
+                "Switch legs",
+                "Finish your reps, turn around and use the other leg.",
+            ),
+        ),
+        "volume": {
+            "sets": "1",
+            "reps": "10 each leg",
+            "rest": "15 sec",
+            "progress": "Let the swings get a little higher as you loosen up.",
+        },
+        "safety": "Keep the swings low and relaxed. Don’t force the height. Stop if you feel sharp pain.",
+    },
+    {
+        "id": "inchworm",
+        "name": "Inchworm",
+        "kind": "warm-up",
+        "aliases": (
+            "inchworms",
+            "inch worm",
+            "walkout",
+            "walkouts",
+        ),
+        "equipment": "None",
+        "targets": "Hamstrings · Core · Shoulders · Calves",
+        "description": "A slow walk-out that warms up your whole body in one move.",
+        "steps": (
+            (
+                "Fold forward",
+                "Stand tall, then bend at your hips and place your hands on the floor. Bend your knees if you need to.",
+            ),
+            (
+                "Walk your hands out",
+                "Take small steps with your hands until you are in a high plank.",
+            ),
+            (
+                "Hold briefly",
+                "Tighten your stomach so your hips don’t sag.",
+            ),
+            (
+                "Walk back and stand",
+                "Walk your hands back to your feet, then stand up slowly.",
+            ),
+        ),
+        "volume": {
+            "sets": "1",
+            "reps": "5",
+            "rest": "15 sec",
+            "progress": "Add a push-up when you reach the plank.",
+        },
+        "safety": "Stand up slowly so you don’t get dizzy. Skip this if your wrists hurt.",
+    },
+    {
+        "id": "standing-quad-stretch",
+        "name": "Standing Quad Stretch",
+        "kind": "stretch",
+        "aliases": (
+            "quad stretch",
+            "quads stretch",
+            "thigh stretch",
+        ),
+        "equipment": "Wall for balance",
+        "targets": "Quadriceps · Front of hips",
+        "description": "A standing stretch for the front of your thighs.",
+        "steps": (
+            (
+                "Hold on",
+                "Stand tall with one hand on a wall.",
+            ),
+            (
+                "Lift your foot",
+                "Bend one knee and hold that foot or ankle behind you.",
+            ),
+            (
+                "Line up your knees",
+                "Keep your knees close together and gently bring your heel toward your glutes.",
+            ),
+            (
+                "Hold and switch",
+                "Breathe slowly, then change legs.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Hold",
+            "sets": "2",
+            "reps": "30 sec each leg",
+            "rest": "15 sec",
+            "progress": "Gently push your hips forward a little.",
+        },
+        "safety": "Don’t pull hard on your foot. Ease off if your knee hurts.",
+    },
+    {
+        "id": "standing-forward-fold",
+        "name": "Standing Forward Fold",
+        "kind": "stretch",
+        "aliases": (
+            "forward fold",
+            "hamstring stretch",
+            "toe touch",
+            "toe touches",
+        ),
+        "equipment": "None",
+        "targets": "Hamstrings · Calves · Lower back",
+        "description": "A relaxed bend that stretches the backs of your legs.",
+        "steps": (
+            (
+                "Stand tall",
+                "Place your feet hip-width apart and soften your knees.",
+            ),
+            (
+                "Fold from your hips",
+                "Breathe out and bend forward slowly.",
+            ),
+            (
+                "Let your arms hang",
+                "Rest your hands on your shins or the floor and relax your neck.",
+            ),
+            (
+                "Come up slowly",
+                "Bend your knees and roll up to standing.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Hold",
+            "sets": "2",
+            "reps": "30 sec",
+            "rest": "15 sec",
+            "progress": "Straighten your knees a little more, without locking them.",
+        },
+        "safety": "Don’t bounce. Bend your knees more if your lower back hurts, and come up slowly so you don’t get dizzy.",
+    },
+    {
+        "id": "kneeling-hip-flexor-stretch",
+        "name": "Kneeling Hip Flexor Stretch",
+        "kind": "stretch",
+        "aliases": (
+            "hip flexor stretch",
+            "kneeling lunge stretch",
+            "hip stretch",
+        ),
+        "equipment": "Mat or soft floor",
+        "targets": "Front of hips · Quadriceps",
+        "description": "A kneeling stretch for the front of your hips, which can get tight from sitting.",
+        "steps": (
+            (
+                "Kneel on one knee",
+                "Place the other foot flat in front of you, with a mat or towel under your knee.",
+            ),
+            (
+                "Stand your chest tall",
+                "Rest your hands on your front thigh and tighten your stomach.",
+            ),
+            (
+                "Shift forward",
+                "Squeeze the glute of your back leg and move your hips forward until you feel a gentle stretch.",
+            ),
+            (
+                "Hold and switch",
+                "Breathe slowly, then change sides.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Hold",
+            "sets": "2",
+            "reps": "30 sec each side",
+            "rest": "15 sec",
+            "progress": "Raise the arm on your back-leg side overhead.",
+        },
+        "safety": "Put extra padding under your knee if it hurts. Don’t arch your lower back.",
+    },
+    {
+        "id": "childs-pose",
+        "name": "Child’s Pose",
+        "kind": "stretch",
+        "aliases": (
+            "child pose",
+            "childs pose stretch",
+        ),
+        "equipment": "Mat or soft floor",
+        "targets": "Lats · Lower back · Glutes",
+        "description": "A restful stretch for your back that helps you slow your breathing.",
+        "steps": (
+            (
+                "Start on hands and knees",
+                "Place your knees about hip-width apart on a mat.",
+            ),
+            (
+                "Sit back",
+                "Breathe out and move your hips back toward your heels.",
+            ),
+            (
+                "Reach forward",
+                "Stretch your arms out in front and rest your forehead toward the floor.",
+            ),
+            (
+                "Breathe",
+                "Take slow breaths and let your back relax.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Hold",
+            "sets": "2",
+            "reps": "30 sec",
+            "rest": "15 sec",
+            "progress": "Walk your hands a little further forward.",
+        },
+        "safety": "Put a cushion between your hips and heels if your knees hurt.",
+    },
+    {
+        "id": "cobra-stretch",
+        "name": "Cobra Stretch",
+        "kind": "stretch",
+        "aliases": (
+            "cobra",
+            "cobra pose",
+            "abs stretch",
+            "ab stretch",
+        ),
+        "equipment": "Mat or soft floor",
+        "targets": "Core · Front of hips",
+        "description": "A gentle stretch for the front of your body.",
+        "steps": (
+            (
+                "Lie face down",
+                "Stretch your legs out behind you and place your hands under your shoulders.",
+            ),
+            (
+                "Lift your chest",
+                "Breathe in and press gently through your hands to raise your chest.",
+            ),
+            (
+                "Keep your hips down",
+                "Leave your hips on the floor and your elbows slightly bent.",
+            ),
+            (
+                "Hold, then lower",
+                "Breathe slowly, then lower your chest with control.",
+            ),
+        ),
+        "volume": {
+            "reps_label": "Hold",
+            "sets": "2",
+            "reps": "20 sec",
+            "rest": "15 sec",
+            "progress": "Straighten your arms a little more, as long as your hips stay down.",
+        },
+        "safety": "Stay low on your forearms if your lower back pinches, and stop if it still hurts.",
+    },
 )
 
 # The workouts, in order: (exercise id, sets × reps, weight note).
 WORKOUT_PLAN = (
+    (
+        "Warm-Up",
+        (
+            ("march-in-place", "1 × 60 sec", ""),
+            ("jumping-jack", "1 × 20", ""),
+            ("arm-circles", "1 × 10 each way", ""),
+            ("leg-swing", "1 × 10 each leg", ""),
+            ("inchworm", "1 × 5", ""),
+        ),
+    ),
     (
         "Upper Body",
         (
@@ -1355,6 +1754,16 @@ WORKOUT_PLAN = (
             ("power-snatch", "3 × 5", ""),
             ("sit-up", "3 × 15", "Bodyweight"),
             ("box-jump", "3 × 8", "Bodyweight"),
+        ),
+    ),
+    (
+        "Cool-Down",
+        (
+            ("standing-quad-stretch", "2 × 30 sec each leg", ""),
+            ("standing-forward-fold", "2 × 30 sec", ""),
+            ("kneeling-hip-flexor-stretch", "2 × 30 sec each side", ""),
+            ("childs-pose", "2 × 30 sec", ""),
+            ("cobra-stretch", "2 × 20 sec", ""),
         ),
     ),
 )

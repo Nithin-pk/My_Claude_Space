@@ -110,7 +110,14 @@ class GymGuideTests(unittest.TestCase):
     def test_workout_plan_is_complete_and_matches_the_guides(self):
         self.assertEqual(
             [(name, len(items)) for name, items in WORKOUT_PLAN],
-            [("Upper Body", 7), ("Lower Body", 7), ("Full Body and Core", 7), ("Hybrid Exercises", 10)],
+            [
+                ("Warm-Up", 5),
+                ("Upper Body", 7),
+                ("Lower Body", 7),
+                ("Full Body and Core", 7),
+                ("Hybrid Exercises", 10),
+                ("Cool-Down", 5),
+            ],
         )
         for _, items in WORKOUT_PLAN:
             for exercise_id, amount, weight in items:
@@ -136,8 +143,8 @@ class GymGuideTests(unittest.TestCase):
         page = self.client.get("/").get_data(as_text=True)
         keys = re.findall(r'data-tick="([^"]+)"', page)
 
-        self.assertEqual(len(keys), 36)
-        self.assertEqual(len(set(keys)), 36)
+        self.assertEqual(len(keys), 46)
+        self.assertEqual(len(set(keys)), 46)
         self.assertIn('data-tick="lower-body/goblet-squat" data-sets="3"', page)
         self.assertIn('data-tick="full-body-and-core/goblet-squat" data-sets="2"', page)
 
@@ -175,6 +182,29 @@ class GymGuideTests(unittest.TestCase):
             with self.subTest(query=query):
                 page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
                 self.assertIn(f"<h2>{name}</h2>", page)
+
+    def test_warm_ups_and_stretches_are_found_by_common_names(self):
+        for query, name in (
+            ("high knees", "March in Place"),
+            ("jumping jacks", "Jumping Jack"),
+            ("leg swings", "Leg Swing"),
+            ("hamstring stretch", "Standing Forward Fold"),
+            ("child's pose", "Child’s Pose"),
+            ("cobra", "Cobra Stretch"),
+        ):
+            with self.subTest(query=query):
+                page = self.client.get("/", query_string={"exercise": query}).get_data(as_text=True)
+                self.assertIn(f"<h2>{name}</h2>", page)
+
+    def test_stretch_pages_talk_about_stretching(self):
+        stretch = self.client.get("/?exercise=cobra").get_data(as_text=True)
+        warm_up = self.client.get("/?exercise=arm+circles").get_data(as_text=True)
+
+        self.assertIn("<strong>Main stretch</strong>", stretch)
+        self.assertNotIn("Main muscles", stretch)
+        self.assertIn("gentle pull", stretch)
+        self.assertIn("<strong>Main muscles</strong>", warm_up)
+        self.assertIn("not tired", warm_up)
 
     def test_app_is_named_gym_form_guide(self):
         self.assertIn(b"<title>Gym Form Guide</title>", self.client.get("/").data)
