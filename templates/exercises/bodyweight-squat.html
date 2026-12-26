@@ -8,17 +8,17 @@
         <g class="squat-thigh">
           <g transform="translate(0 -50)">
             <g class="squat-torso">
-              <path class="fig-torso" d="M0-3V-59"/>
+              <path class="fig-torso" d="M0-3V-59"/><g transform="rotate(-90)">{{ muscles("torso") }}</g>
               <circle class="fig-head" cy="-90" r="15"/>
               <g transform="translate(0 -62)">
                 <g class="squat-arm"><path class="fig-limb fig-limb-support" d="M0 0V-70"/></g>
               </g>
             </g>
           </g>
-          <path class="fig-limb fig-limb-thick" d="M0 0V-50"/>
+          <path class="fig-limb fig-limb-thick" d="M0 0V-50"/><g transform="translate(0 -50) rotate(90)">{{ muscles("thigh") }}</g>
         </g>
       </g>
-      <path class="fig-limb" d="M0 0V-48"/>
+      <path class="fig-limb" d="M0 0V-48"/><g transform="translate(0 -48) rotate(90)">{{ muscles("shin") }}</g>
     </g>
   </g>
 {% endmacro %}

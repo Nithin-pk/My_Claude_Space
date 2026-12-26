@@ -3,7 +3,7 @@
 {% macro arm(ghost=false) %}
   <g class="{{ 'fig-ghost' if ghost else 'shoulder-arm' }}">
     <g class="shoulder-upper-arm">
-      <path class="fig-limb" d="M0 0H50"/>
+      <path class="fig-limb" d="M0 0H50"/><g transform="scale(1.15 1)">{{ muscles("upper_arm") }}</g>
       <g transform="translate(50 0)">
         <g class="shoulder-forearm">
           <path class="fig-limb" d="M0 0V-46"/>
@@ -24,7 +24,7 @@
       <svg viewBox="-140 -64 280 286" role="img" aria-label="Front view of a standing person pressing dumbbells from beside the head to overhead, then lowering them">
         <path class="floor-line" d="M-100 216H100"/>
         <path class="fig-leg" d="M-13 106L-17 208M13 106L17 208"/>
-        <rect class="fig-chest" x="-26" y="40" width="52" height="74" rx="17"/>
+        <rect class="fig-chest" x="-26" y="40" width="52" height="74" rx="17"/><g transform="translate(0 58)">{{ muscles("front_torso") }}</g>
         <circle class="fig-head" cy="20" r="15"/>
         <g transform="translate(24 53)">
           {{ arm(ghost=true) }}

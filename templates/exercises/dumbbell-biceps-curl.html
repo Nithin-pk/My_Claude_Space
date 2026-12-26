@@ -3,7 +3,7 @@
 {% macro forearm(ghost=false) %}
   <g class="{{ 'fig-ghost' if ghost else 'curl-arm' }}">
     <g class="curl-forearm">
-      <path class="fig-limb" d="M0 0V42"/>
+      <path class="fig-limb" d="M0 0V42"/><g transform="rotate(90)">{{ muscles("forearm") }}</g>
       <g transform="translate(0 42)">
         <circle class="fig-weight" r="13"/>
         <circle class="fig-weight-detail" r="4"/>
@@ -23,7 +23,7 @@
         <g transform="translate(150 90)">
           {{ forearm(ghost=true) }}
           <path class="fig-path" d="M7.3 41.4A42 42 0 0 0 27-32.2"/>
-          <path class="fig-limb" d="M0-44V0"/>
+          <path class="fig-limb" d="M0-44V0"/><g transform="translate(0 -44) rotate(90)">{{ muscles("upper_arm") }}</g>
           {{ forearm() }}
         </g>
       </svg>

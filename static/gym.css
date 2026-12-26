@@ -518,6 +518,73 @@ h1 {
   stroke-width: 4;
 }
 
+.fig-muscle {
+  fill: #ff7a4d;
+  stroke: #1b1e18;
+  stroke-width: 1;
+  animation: muscle-lower var(--rep-time) ease-in-out infinite;
+}
+
+.fig-muscle-helping {
+  fill: #ffc857;
+}
+
+.fig-ghost .fig-muscle {
+  display: none;
+}
+
+/* Muscles glow brightest during the effort: the push, pull, lift or hold. */
+.lift-first .fig-muscle {
+  animation-name: muscle-lift;
+}
+
+.timing-hold .fig-muscle {
+  animation-name: muscle-hold;
+}
+
+.timing-cycle .fig-muscle {
+  animation: none;
+}
+
+@keyframes muscle-lower {
+  0%, 48%, 92%, 100% { opacity: 0.6; }
+  60%, 80% { opacity: 1; }
+}
+
+@keyframes muscle-lift {
+  0%, 92%, 100% { opacity: 0.6; }
+  12%, 44% { opacity: 1; }
+}
+
+@keyframes muscle-hold {
+  0%, 96%, 100% { opacity: 0.6; }
+  22%, 80% { opacity: 1; }
+}
+
+.muscle-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 16px 18px 0;
+  color: #d6d9c8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.muscle-key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #ff7a4d;
+}
+
+.muscle-key .muscle-key-helping {
+  background: #ffc857;
+}
+
 .fig-cable {
   fill: none;
   stroke: #a9ae9d;

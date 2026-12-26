@@ -6,9 +6,12 @@ and feet stay where they should. x grows to the right, y grows downward, floor i
 """
 
 import math
+import re
 from typing import Any, Callable
 
 from markupsafe import Markup
+
+from muscles import draw_muscles
 
 TORSO, THIGH, SHIN, UPPER_ARM, FOREARM, NECK = 62, 50, 48, 42, 40, 28
 SAMPLES = 10
@@ -54,10 +57,13 @@ def bend(start: Point, end: Point, first: float, second: float, side: int) -> tu
     return joint, (start[0] + ux * reach, start[1] + uy * reach)
 
 
-def bone(css: str, start: Point, end: Point) -> Part:
+def bone(css: str, start: Point, end: Point, body_part: str = "") -> Part:
     dx, dy = end[0] - start[0], end[1] - start[1]
     length = math.hypot(dx, dy)
-    return place(f'<path class="{css}" d="M0 0H{length:.1f}"/>', start, math.degrees(math.atan2(dy, dx)))
+    # The marker is swapped for highlighted muscles later. Far limbs stay plain.
+    marker = f"[[{body_part}]]" if body_part and "fig-limb-far" not in css else ""
+    svg = f'<path class="{css}" d="M0 0H{length:.1f}"/>{marker}'
+    return place(svg, start, math.degrees(math.atan2(dy, dx)))
 
 
 def cable(start: Point, end: Point) -> Part:
@@ -80,21 +86,21 @@ def leg_through(hip: Point, knee: Point, ankle: Point, css: str, toe: float) -> 
     thigh = f"{css} fig-limb-thick" if css.startswith("fig-limb") else css
     return [
         place(f'<path class="{css}" d="M-4 5H22"/>', ankle, toe),
-        bone(css, knee, ankle),
-        bone(thigh, hip, knee),
+        bone(css, knee, ankle, "shin"),
+        bone(thigh, hip, knee, "thigh"),
     ]
 
 
 def arm(shoulder: Point, hand: Point, css: str = NEAR, side: int = -1, weight: str = "", turn: float = 0) -> list[Part]:
     elbow, wrist = bend(shoulder, hand, UPPER_ARM, FOREARM, side)
-    parts = [bone(css, elbow, wrist), bone(css, shoulder, elbow)]
+    parts = [bone(css, elbow, wrist, "forearm"), bone(css, shoulder, elbow, "upper_arm")]
     return parts + [place(weight, wrist, turn)] if weight else parts
 
 
 def swung_arm(shoulder: Point, upper: float, lower: float, css: str = NEAR, weight: str = "", turn: float = 0) -> list[Part]:
     elbow = swing(shoulder, UPPER_ARM, upper)
     wrist = swing(elbow, FOREARM, lower)
-    parts = [bone(css, elbow, wrist), bone(css, shoulder, elbow)]
+    parts = [bone(css, elbow, wrist, "forearm"), bone(css, shoulder, elbow, "upper_arm")]
     return parts + [place(weight, wrist, turn)] if weight else parts
 
 
@@ -102,12 +108,21 @@ def shoulder_of(hip: Point, lean: float) -> Point:
     return swing(hip, TORSO, 180 - lean)
 
 
-def trunk(hip: Point, shoulder: Point, head: Point | None = None) -> list[Part]:
+def trunk(hip: Point, shoulder: Point, head: Point | None = None, muscles: bool = True) -> list[Part]:
     ux, uy = (shoulder[0] - hip[0]) / TORSO, (shoulder[1] - hip[1]) / TORSO
     head = head or (shoulder[0] + ux * NECK, shoulder[1] + uy * NECK)
     low = hip[0] + ux * 3, hip[1] + uy * 3
     high = shoulder[0] - ux * 3, shoulder[1] - uy * 3
-    return [bone("fig-torso", low, high), place('<circle class="fig-head" r="15"/>', head)]
+    return [
+        bone("fig-torso", low, high, "torso" if muscles else ""),
+        place('<circle class="fig-head" r="15"/>', head),
+    ]
+
+
+def back_muscles(hip: Point, shoulder: Point) -> Part:
+    """Torso muscles as a top layer, for rows where the arm would hide them."""
+    dx, dy = shoulder[0] - hip[0], shoulder[1] - hip[1]
+    return place("[[torso]]", hip, math.degrees(math.atan2(dy, dx)))
 
 
 def floor(left: int, right: int) -> str:
@@ -147,8 +162,9 @@ def single_arm_row(u: float) -> list[Part]:
         *leg(hip, (52, 151), "fig-leg fig-limb-far", toe=70),
         *arm(shoulder, (172, 152), "fig-leg fig-limb-far"),
         *leg(hip, (80, 203)),
-        *trunk(hip, shoulder),
+        *trunk(hip, shoulder, muscles=False),
         *arm(shoulder, hand, weight=SIDE_WEIGHT),
+        back_muscles(hip, shoulder),
     ]
 
 
@@ -176,7 +192,7 @@ def plank(u: float) -> list[Part]:
         *leg(hip, ankle, toe=62, side=1),
         *trunk(hip, shoulder),
         place('<path class="fig-limb" d="M0 0H36"/>', elbow),
-        bone(NEAR, shoulder, elbow),
+        bone(NEAR, shoulder, elbow, "upper_arm"),
     ]
 
 
@@ -186,7 +202,7 @@ def side_plank(u: float) -> list[Part]:
         *leg(hip, ankle, toe=20, side=1),
         *trunk(hip, shoulder),
         place('<path class="fig-limb" d="M0 0H14"/>', elbow),
-        bone(NEAR, shoulder, elbow),
+        bone(NEAR, shoulder, elbow, "upper_arm"),
         *arm(shoulder, (hip[0] + 4, hip[1] - 9), "fig-limb fig-limb-support", side=1),
     ]
 
@@ -281,8 +297,9 @@ def cable_row(u: float) -> list[Part]:
     return [
         cable((232, 112), hand),
         *leg(hip, (181, 172), toe=-75),
-        *trunk(hip, shoulder),
+        *trunk(hip, shoulder, muscles=False),
         *arm(shoulder, hand, weight=HANDLE),
+        back_muscles(hip, shoulder),
     ]
 
 
@@ -510,3 +527,8 @@ DIAGRAMS = {
         ("Lift", "Raise your hips"), ("Hold", "Keep breathing"), "Hold position", "View from the front",
     ),
 }
+
+for exercise_id, details in DIAGRAMS.items():
+    details["svg"] = Markup(
+        re.sub(r"\[\[(\w+)\]\]", lambda marker: draw_muscles(exercise_id, marker[1]), details["svg"])
+    )

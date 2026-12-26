@@ -1,3 +1,5 @@
+from functools import partial
+
 from flask import Flask, redirect, render_template, request, url_for
 
 from diagrams import DIAGRAMS
@@ -10,6 +12,7 @@ from exercises import (
     plan_entries,
     suggest_exercises,
 )
+from muscles import draw_muscles, muscle_names
 
 app = Flask(__name__)
 
@@ -57,6 +60,8 @@ def gym():
         more_exercises=exercises_outside_plan(),
         diagram=DIAGRAMS.get(exercise["id"]) if exercise else None,
         in_plan=plan_entries(exercise["id"]) if exercise else [],
+        muscles=partial(draw_muscles, exercise["id"]) if exercise else None,
+        muscle_names=muscle_names(exercise["id"]) if exercise else None,
     )
 
 
