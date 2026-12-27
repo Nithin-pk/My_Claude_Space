@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='gym.css') }}">
     <script src="{{ url_for('static', filename='gym.js') }}" defer></script>
     <script src="{{ url_for('static', filename='workout.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='visits.js') }}" defer
+      data-visit-path="{{ url_for('gym', exercise=exercise.name if exercise else none) }}"
+      data-visit-title="{{ exercise.name if exercise else 'Home' }}"></script>
   </head>
   <body>
     <main class="page-shell">
@@ -224,6 +227,7 @@
 
       <footer class="footer">Built for learning good movement <span aria-hidden="true">·</span> Move at your own pace
         <p class="storage-note">Ticks are saved only on this device and clear after 12 hours.</p>
+        <p class="storage-note">Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies: page, approximate location, browser, screen size and referring site.</p>
       </footer>
     </main>
 

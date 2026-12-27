@@ -1685,6 +1685,10 @@ h1 {
   text-align: center;
 }
 
+.footer a {
+  color: #b4c479;
+}
+
 .footer span {
   padding: 0 5px;
   color: #b4c479;

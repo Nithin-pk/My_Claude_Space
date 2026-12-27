@@ -253,6 +253,21 @@ class GymGuideTests(unittest.TestCase):
         self.assertEqual(response.location, "/?exercise=bench+press")
         self.assertEqual(self.client.get("/gym?endpoint=x").location, "/")
 
+    def test_visits_are_counted_by_page_without_the_search_text(self):
+        def visit(url):
+            page = self.client.get(url).get_data(as_text=True)
+            self.assertIn("/static/visits.js", page)
+            self.assertIn("GoatCounter", page)
+            return re.search(r'data-visit-path="([^"]*)"\s+data-visit-title="([^"]*)"', page).groups()
+
+        self.assertEqual(visit("/"), ("/", "Home"))
+        self.assertEqual(visit("/?exercise=my+private+words"), ("/", "Home"))
+        self.assertEqual(visit("/weather?city=Chennai"), ("/weather", "Weather"))
+        for exercise in EXERCISES:
+            path, title = visit("/?exercise=" + exercise["id"].replace("-", " "))
+            self.assertEqual(title, exercise["name"])
+            self.assertEqual(visit(path), (path, title))
+
     def test_gym_and_weather_pages_link_to_each_other(self):
         self.assertIn(b'href="/weather"', self.client.get("/").data)
         self.assertIn(b'class="gym-link" href="/"', self.client.get("/weather").data)

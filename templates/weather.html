@@ -8,6 +8,8 @@
     <title>Atmosphere — City Weather</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
     <script src="{{ url_for('static', filename='weather.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='visits.js') }}" defer
+      data-visit-path="{{ url_for('weather_page') }}" data-visit-title="Weather"></script>
   </head>
   <body>
     <main class="page-shell">
@@ -96,6 +98,7 @@
       <footer class="footer">
         Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> <span aria-hidden="true">·</span> Temperatures in °C
         <p class="privacy-note">Your browser contacts Open-Meteo directly, so it receives your search and your internet address.</p>
+        <p class="privacy-note">Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies: page, approximate location, browser, screen size and referring site.</p>
       </footer>
     </main>
   </body>
