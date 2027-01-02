@@ -24,7 +24,7 @@
 {% endmacro %}
 
 <div class="motion-demo squat-demo" data-motion-demo>
-  <div class="motion-views motion-views-single">
+  <div class="motion-views motion-views-pair">
     <figure>
       <svg viewBox="45 -8 230 230" role="img" aria-label="Side view of a person squatting: hips move back and down until the thighs are nearly level, heels stay down, then they stand back up">
         <path class="floor-line" d="M60 216H260"/>
@@ -36,6 +36,7 @@
       </svg>
       <figcaption>Side view</figcaption>
     </figure>
+    {{ motion.front_view(front) }}
     {{ motion.checkpoints((
       "Hips move back and down together",
       "Heels stay on the floor",

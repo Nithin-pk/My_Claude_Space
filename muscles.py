@@ -95,6 +95,23 @@ SHAPES = {
     "front_torso": {"chest": (0, 0, 28, 6), "upper_chest": (0, 0, 20, 7)},
 }
 
+# The same for figures seen from the front, where back muscles are hidden. On the torso,
+# x runs down from the top of the shoulders and y is the distance from the middle.
+FRONT_SHAPES: dict[str, dict] = {
+    "torso": {
+        "chest": ((22, -11, 8, 10), (22, 11, 8, 10)),
+        "upper_chest": ((16, -11, 5, 10), (16, 11, 5, 10)),
+        "core": ((47, 0, 14, 9),),
+        "obliques": ((48, -18, 12, 5), (48, 18, 12, 5)),
+    },
+    "upper_arm": {"shoulders": ((3, 0, 9, 7),), "biceps": ((24, 0, 11, 4),)},
+    "forearm": {"forearms": ((15, 0, 11, 4),)},
+    "thigh": {"quads": ((26, 0, 16, 5),), "hip_flexors": ((7, 0, 8, 5),)},
+    "shin": {},
+}
+# Face down, only the chest can be seen from the front.
+FRONT_SHAPES["chest"] = {"chest": FRONT_SHAPES["torso"]["chest"]}
+
 
 def draw_muscles(exercise_id: str, body_part: str) -> Markup:
     main, helping = MUSCLES[exercise_id]
@@ -105,6 +122,17 @@ def draw_muscles(exercise_id: str, body_part: str) -> Markup:
                 cx, cy, rx, ry = SHAPES[body_part][muscle]
                 drawn.append(f'<ellipse class="{css}" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>')
     return Markup("".join(drawn))
+
+
+def draw_front_muscles(exercise_id: str, body_part: str) -> Markup:
+    main, helping = MUSCLES[exercise_id]
+    shapes = FRONT_SHAPES[body_part]
+    return Markup("".join(
+        f'<ellipse class="{css}" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
+        for muscles, css in ((helping, "fig-muscle fig-muscle-helping"), (main, "fig-muscle"))
+        for muscle in muscles
+        for cx, cy, rx, ry in shapes.get(muscle, ())
+    ))
 
 
 def muscle_names(exercise_id: str) -> dict[str, str]:

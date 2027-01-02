@@ -14,6 +14,7 @@ from exercises import (
     suggest_exercises,
     workout_slug,
 )
+from front_views import FRONT_VIEWS
 from muscles import draw_muscles, muscle_names
 
 app = Flask(__name__)
@@ -61,6 +62,7 @@ def gym():
         workout_plan=WORKOUT_PLAN,
         more_exercises=exercises_outside_plan(),
         diagram=DIAGRAMS.get(exercise["id"]) if exercise else None,
+        front=FRONT_VIEWS.get(exercise["id"]) if exercise else None,
         in_plan=plan_entries(exercise["id"]) if exercise else [],
         tracker=set_tracker(exercise, request.args.get("workout", "")) if exercise else None,
         workout_slug=workout_slug,

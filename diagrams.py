@@ -65,7 +65,9 @@ def bone(css: str, start: Point, end: Point, body_part: str = "") -> Part:
     # The marker is swapped for highlighted muscles later. Far limbs stay plain.
     marker = f"[[{body_part}]]" if body_part and "fig-limb-far" not in css else ""
     svg = f'<path class="{css}" d="M0 0H{length:.1f}"/>{marker}'
-    return place(svg, start, math.degrees(math.atan2(dy, dx)))
+    part = place(svg, start, math.degrees(math.atan2(dy, dx)))
+    # front_views.py uses these to draw the same pose from the front.
+    return part | {"name": "torso" if css == "fig-torso" else body_part, "css": css, "end": end}
 
 
 def cable(start: Point, end: Point) -> Part:
@@ -87,7 +89,7 @@ def leg(hip: Point, foot: Point, css: str = BODY, toe: float = 0, side: int = 1)
 def leg_through(hip: Point, knee: Point, ankle: Point, css: str, toe: float) -> list[Part]:
     thigh = f"{css} fig-limb-thick" if css.startswith("fig-limb") else css
     return [
-        place(f'<path class="{css}" d="M-4 5H22"/>', ankle, toe),
+        place(f'<path class="{css}" d="M-4 5H22"/>', ankle, toe) | {"name": "foot", "css": css},
         bone(css, knee, ankle, "shin"),
         bone(thigh, hip, knee, "thigh"),
     ]
@@ -117,7 +119,7 @@ def trunk(hip: Point, shoulder: Point, head: Point | None = None, muscles: bool 
     high = shoulder[0] - ux * 3, shoulder[1] - uy * 3
     return [
         bone("fig-torso", low, high, "torso" if muscles else ""),
-        place('<circle class="fig-head" r="15"/>', head),
+        place('<circle class="fig-head" r="15"/>', head) | {"name": "head"},
     ]
 
 
@@ -193,7 +195,7 @@ def plank(u: float) -> list[Part]:
     return [
         *leg(hip, ankle, toe=62, side=1),
         *trunk(hip, shoulder),
-        place('<path class="fig-limb" d="M0 0H36"/>', elbow),
+        bone(NEAR, elbow, (elbow[0] + 36, elbow[1]), "forearm"),
         bone(NEAR, shoulder, elbow, "upper_arm"),
     ]
 
@@ -268,7 +270,7 @@ def glute_bridge(u: float) -> list[Part]:
     return [
         *trunk(hip, shoulder, head=(56, 199)),
         *leg(hip, (188, 203), NEAR),
-        place('<path class="fig-limb fig-limb-support" d="M0 0L78 8"/>', shoulder),
+        bone("fig-limb fig-limb-support", shoulder, (163, 208), "upper_arm"),
     ]
 
 
@@ -648,8 +650,8 @@ def transform(part: Part) -> str:
     return text if part["stretch"] is None else f"{text} scaleX({part['stretch']:.3f})"
 
 
-def animate(pose: Callable[[float], list[Part]], timing: str) -> tuple[str, str]:
-    """Return the figure's SVG and the CSS that moves it."""
+def animate(pose: Callable[[float], list[Part]], timing: str, prefix: str = "move") -> tuple[str, str]:
+    """Return the figure's SVG and the CSS that moves it. Each figure on a page needs its own prefix."""
     cycle = timing in ("cycle", "flow")
     count = {"cycle": SAMPLES * 2, "flow": FLOW_SAMPLES}.get(timing, SAMPLES)
     steps = [i / count for i in range(count + 1)]
@@ -663,14 +665,16 @@ def animate(pose: Callable[[float], list[Part]], timing: str) -> tuple[str, str]
     svg, css = [], []
     for index, part in enumerate(frames[0]):
         moves = [transform(frame_parts[index]) for frame_parts in frames]
-        name = f"move-{index}"
+        name = f"{prefix}-{index}"
         svg.append(f'<g class="{name}">{part["svg"]}</g>')
         if len(set(moves)) == 1:
             css.append(f".{name} {{ transform: {moves[0]}; }}")
             continue
         css.append(f".{name} {{ transform: {moves[0]}; animation: {name} var(--rep-time) linear infinite; }}")
         rows = []
-        for t, move in zip(steps, moves):
+        for i, (t, move) in enumerate(zip(steps, moves)):
+            if 0 < i < count and moves[i - 1] == move == moves[i + 1]:
+                continue  # Nothing moves here, so the keyframes either side are enough.
             if cycle:
                 at = f"{100 * t:.4g}%"
             else:

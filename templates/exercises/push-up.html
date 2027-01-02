@@ -19,7 +19,7 @@
 {% endmacro %}
 
 <div class="motion-demo" data-motion-demo>
-  <div class="motion-views motion-views-single">
+  <div class="motion-views motion-views-pair">
     <figure>
       <svg viewBox="-25 -122 255 145" role="img" aria-label="Side view of a person doing a push-up: the body stays in a straight line as the chest lowers close to the floor, then presses back up">
         <path class="floor-line" d="M-18 9H222"/>
@@ -29,6 +29,7 @@
       </svg>
       <figcaption>Side view</figcaption>
     </figure>
+    {{ motion.front_view(front) }}
     {{ motion.checkpoints((
       "Body stays in one straight line",
       "Hips don’t sag or lift",
