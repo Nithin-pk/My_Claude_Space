@@ -1685,6 +1685,27 @@ h1 {
   color: #eeefe8;
 }
 
+.install-card:focus {
+  outline: 2px solid #eff3d7;
+  outline-offset: 3px;
+}
+
+.install-show {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #b4c479;
+  cursor: pointer;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.install-show:focus-visible {
+  outline: 2px solid #eff3d7;
+  outline-offset: 3px;
+}
+
 .install-buttons {
   display: flex;
   gap: 10px;

@@ -184,7 +184,7 @@
             </aside>
           </article>
         {% else %}
-          <section class="install-card" aria-labelledby="install-title" data-install hidden>
+          <section class="install-card" aria-labelledby="install-title" tabindex="-1" data-install hidden>
             <div>
               <h2 id="install-title">Keep it handy</h2>
               <p>Opens like an app and works without internet.<span data-install-apple hidden> In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span></p>
@@ -241,6 +241,7 @@
       </section>
 
       <footer class="footer">Built for learning good movement <span aria-hidden="true">·</span> Move at your own pace
+        {% if not exercise %}<p class="storage-note"><button class="install-show" type="button" data-install-show hidden>Install this app</button></p>{% endif %}
         <p class="storage-note">Ticks are saved only on this device and clear after 12 hours.</p>
         <p class="storage-note" data-offline-ready hidden>All exercise guides are saved on this device and work without internet.</p>
         <p class="storage-note">Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies: page, approximate location, browser, screen size and referring site.</p>
