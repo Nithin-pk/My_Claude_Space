@@ -11,6 +11,7 @@ from exercises import (
     set_tracker,
     suggest_exercises,
 )
+from front_views import FRONT_VIEWS
 from muscles import LABELS, MUSCLES, SHAPES
 
 
@@ -239,6 +240,25 @@ class GymGuideTests(unittest.TestCase):
                 self.assertIn(b"data-motion-toggle", response.data)
                 for title, _ in exercise["steps"]:
                     self.assertIn(title.encode(), response.data)
+
+    def test_every_exercise_has_a_front_view(self):
+        for exercise in EXERCISES:
+            with self.subTest(exercise=exercise["id"]):
+                page = self.client.get("/", query_string={"exercise": exercise["name"]}).get_data(as_text=True)
+                captions = re.findall(r"<figcaption>([^<]+)", page)
+                self.assertTrue({"Front view", "View from the front", "View from the feet"} & {c.strip() for c in captions}, captions)
+                self.assertNotIn("[[", page)
+
+    def test_front_views_match_their_side_views(self):
+        for exercise_id, front in FRONT_VIEWS.items():
+            with self.subTest(exercise=exercise_id):
+                page = self.client.get("/", query_string={"exercise": exercise_id.replace("-", " ")}).get_data(as_text=True)
+                self.assertIn("Side view</figcaption>", page)
+                self.assertNotIn("Side view", front["label"])
+                # Each figure needs its own animation names, or one would move like the other.
+                names = re.findall(r"@keyframes ([\w-]+)", page)
+                self.assertEqual(len(names), len(set(names)))
+                self.assertEqual("Main muscles show in the side view" in page, front["main_hidden"])
 
     def test_empty_exercise_search_shows_validation_message(self):
         response = self.client.post("/", data={"exercise": "  "})

@@ -416,6 +416,24 @@ h1 {
   max-height: 300px;
 }
 
+.motion-views-pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.motion-views-pair svg {
+  max-height: 320px;
+}
+
+.motion-views-pair .motion-checkpoints {
+  grid-column: 1 / -1;
+  padding: 10px 4px 2px;
+}
+
+.motion-views-pair .motion-checkpoints ul {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  column-gap: 28px;
+}
+
 .motion-checkpoints h4 {
   margin-bottom: 10px;
   color: #eeefe8;
@@ -451,6 +469,12 @@ h1 {
   color: #989d8f;
   font-size: 14px;
   text-align: center;
+}
+
+.motion-views figcaption span {
+  display: block;
+  color: #838879;
+  font-size: 13px;
 }
 
 .fig-torso,

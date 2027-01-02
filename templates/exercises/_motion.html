@@ -20,6 +20,14 @@
   </div>
 {% endmacro %}
 
+{% macro front_view(front) %}
+  <figure>
+    <style>{{ front.css }}</style>
+    <svg viewBox="{{ front.view_box }}" role="img" aria-label="{{ front.label }}">{{ front.svg }}</svg>
+    <figcaption>{{ front.view }}{% if front.main_hidden %} <span>Main muscles show in the side view</span>{% endif %}</figcaption>
+  </figure>
+{% endmacro %}
+
 {% macro caption(ghost_label) %}
   <div class="diagram-caption">
     <span>Illustration is a form cue, not a medical or coaching assessment.</span>

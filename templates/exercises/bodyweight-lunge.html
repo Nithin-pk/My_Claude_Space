@@ -26,7 +26,7 @@
 {% endmacro %}
 
 <div class="motion-demo" data-motion-demo>
-  <div class="motion-views motion-views-single">
+  <div class="motion-views motion-views-pair">
     <figure>
       <svg viewBox="40 -6 230 228" role="img" aria-label="Side view of a person stepping forward, lowering until both knees are bent to about 90 degrees, then pushing back to standing">
         <path class="floor-line" d="M55 216H255"/>
@@ -37,6 +37,7 @@
       </svg>
       <figcaption>Side view</figcaption>
     </figure>
+    {{ motion.front_view(front) }}
     {{ motion.checkpoints((
       "Front heel stays on the floor",
       "Back knee lowers toward the floor",

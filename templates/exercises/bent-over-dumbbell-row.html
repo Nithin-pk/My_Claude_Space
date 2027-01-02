@@ -18,7 +18,7 @@
 {% endmacro %}
 
 <div class="motion-demo lift-first" data-motion-demo>
-  <div class="motion-views motion-views-single">
+  <div class="motion-views motion-views-pair">
     <figure>
       <svg viewBox="35 32 230 190" role="img" aria-label="Side view of a person leaning forward with a straight back, pulling dumbbells from below the shoulders up toward the lower ribs">
         <path class="floor-line" d="M60 216H240"/>
@@ -36,6 +36,7 @@
       </svg>
       <figcaption>Side view</figcaption>
     </figure>
+    {{ motion.front_view(front) }}
     {{ motion.checkpoints((
       "Back stays straight and still",
       "Elbows travel back, close to your body",
