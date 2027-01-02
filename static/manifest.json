@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Gym Form Guide",
+  "short_name": "Gym Form",
+  "description": "Animated guides for gym exercises, with the muscles each one works.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#151713",
+  "theme_color": "#151713",
+  "categories": ["fitness", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

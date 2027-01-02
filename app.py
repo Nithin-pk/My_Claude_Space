@@ -16,6 +16,7 @@ from exercises import (
 )
 from front_views import FRONT_VIEWS
 from muscles import draw_muscles, muscle_names
+from offline import offline_settings
 
 app = Flask(__name__)
 
@@ -69,6 +70,19 @@ def gym():
         muscles=partial(draw_muscles, exercise["id"]) if exercise else None,
         muscle_names=muscle_names(exercise["id"]) if exercise else None,
     )
+
+
+@app.route("/offline")
+def offline_page():
+    """Shown by the installed app when a page isn't saved and there is no internet."""
+    return render_template("offline.html")
+
+
+@app.route("/service-worker.js")
+def service_worker():
+    # Served from the top level because it can only look after pages below its own address.
+    script = render_template("service-worker.js", settings=offline_settings())
+    return script, {"Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache"}
 
 
 @app.route("/gym")
