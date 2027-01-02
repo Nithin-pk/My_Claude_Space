@@ -58,6 +58,13 @@ class OfflineTests(unittest.TestCase):
                 width = int.from_bytes(response.data[16:20], "big")
                 self.assertEqual(icon["sizes"], f"{width}x{width}")
 
+    def test_install_card_can_be_brought_back(self):
+        for url in ("/", "/?exercise=zzz"):
+            page = self.client.get(url).data
+            self.assertIn(b"data-install-show", page)
+            self.assertIn(b"data-install hidden", page)
+        self.assertNotIn(b"data-install-show", self.client.get("/?exercise=plank").data)
+
 
 if __name__ == "__main__":
     unittest.main()
