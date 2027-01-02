@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151713">
+    <title>No internet — Gym Form Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='gym.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="guide" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">No internet</p>
+          <h1 id="page-title">Not saved here.</h1>
+          <p class="subtitle">This page needs internet, but every exercise guide still works. If you were searching, check the spelling or pick from the list.</p>
+        </div>
+        <p class="quick-picks"><a href="{{ url_for('gym') }}"><span aria-hidden="true">←</span> All exercises</a></p>
+      </section>
+    </main>
+  </body>
+</html>

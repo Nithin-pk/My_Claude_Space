@@ -1,4 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+/* Kept with the app, so they also load without internet. */
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/dm-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/manrope.woff2") format("woff2");
+}
 
 :root {
   color-scheme: dark;
@@ -1637,6 +1650,66 @@ h1 {
 
 .has-timer .page-shell {
   padding-bottom: 120px;
+}
+
+.install-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid rgba(207, 220, 143, 0.3);
+  border-radius: 17px;
+  background: #1f231a;
+}
+
+.install-card > div:first-child {
+  flex: 1 1 260px;
+}
+
+.install-card h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.install-card p {
+  margin: 0;
+  color: #b4b9a6;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.install-card strong {
+  color: #eeefe8;
+}
+
+.install-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.install-buttons button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(207, 220, 143, 0.4);
+  border-radius: 11px;
+  background: transparent;
+  color: #d3e58a;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.install-buttons .install-button {
+  background: #d3e58a;
+  color: #1b1e18;
+}
+
+.install-buttons button:focus-visible {
+  outline: 2px solid #eff3d7;
+  outline-offset: 3px;
 }
 
 .storage-note {
